@@ -14,8 +14,9 @@ GRUN=$(JAVA) $(CLASS_PATH_OPTION) org.antlr.v4.gui.TestRig
 GRAMMAR_NAME=c_grammar
 # Diretório para aonde vão os arquivos gerados
 GEN_PATH=lexer
-# Diretórios de entrada e saída para os arquivos de teste
+# Diretório de entrada contendo os arquivos de teste
 IN_DIR=../in
+# Diretório de saída para os arquivos de teste processados contendo os tokens identificados para cada arquivo de teste
 OUT_DIR=../out
 
 # Executa o ANTLR e o compilador Java

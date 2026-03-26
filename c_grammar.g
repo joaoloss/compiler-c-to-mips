@@ -3,8 +3,11 @@ lexer grammar c_grammar;
 WS : [ \t\n]+ -> skip ;
 
 fragment DIGIT : [0-9] ;
+fragment NON_ZERO_DIGIT : [1-9] ;
 fragment LETTER : [a-zA-Z] ;
 fragment NON_DIGIT : (LETTER | '_') ; 
+fragment HEX_PREFIX : '0' [xX] ;
+fragment HEX_DIGIT : [0-9a-fA-F] ;
 
 BOOL: 'bool' ;
 BREAK: 'break' ;
@@ -37,3 +40,9 @@ VOID: 'void' ;
 WHILE: 'while' ;
 
 IDENFIFIER: NON_DIGIT (NON_DIGIT | DIGIT)* ;
+
+INT_CONSTANT: NON_ZERO_DIGIT DIGIT*;
+HEX_CONSTANT: HEX_PREFIX HEX_DIGIT+ ;
+
+FLOAT_CONSTANT: (DIGIT* '.' DIGIT+ | DIGIT+ '.') ;
+HEX_FLOAT_CONSTANT: HEX_PREFIX (HEX_DIGIT* '.' HEX_DIGIT+ | HEX_DIGIT+ '.' ) ;

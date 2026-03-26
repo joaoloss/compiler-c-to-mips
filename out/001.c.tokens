@@ -1,6 +1,41 @@
-line 1:8 token recognition error at: '='
-line 1:10 token recognition error at: '0'
-line 1:11 token recognition error at: ';'
+line 1:9 token recognition error at: '='
+line 1:20 token recognition error at: ';'
+line 2:9 token recognition error at: '='
+line 2:21 token recognition error at: ';'
+line 4:11 token recognition error at: '='
+line 4:20 token recognition error at: ';'
+line 5:11 token recognition error at: '='
+line 5:20 token recognition error at: ';'
+line 6:11 token recognition error at: '='
+line 6:20 token recognition error at: ';'
+line 8:11 token recognition error at: '='
+line 8:22 token recognition error at: ';'
+line 9:11 token recognition error at: '='
+line 9:22 token recognition error at: ';'
+line 10:11 token recognition error at: '='
+line 10:22 token recognition error at: ';'
 [@0,0:2='int',<'int'>,1:0]
-[@1,4:6='aux',<IDENFIFIER>,1:4]
-[@2,12:11='<EOF>',<EOF>,1:12]
+[@1,4:7='aux0',<IDENFIFIER>,1:4]
+[@2,11:19='100000000',<INT_CONSTANT>,1:11]
+[@3,22:24='int',<'int'>,2:0]
+[@4,26:29='aux1',<IDENFIFIER>,2:4]
+[@5,33:42='0x100A00Bc',<HEX_CONSTANT>,2:11]
+[@6,46:50='float',<'float'>,4:0]
+[@7,52:55='aux3',<IDENFIFIER>,4:6]
+[@8,59:65='123.123',<FLOAT_CONSTANT>,4:13]
+[@9,68:72='float',<'float'>,5:0]
+[@10,74:77='aux4',<IDENFIFIER>,5:6]
+[@11,81:87='.123123',<FLOAT_CONSTANT>,5:13]
+[@12,90:94='float',<'float'>,6:0]
+[@13,96:99='aux5',<IDENFIFIER>,6:6]
+[@14,103:109='123123.',<FLOAT_CONSTANT>,6:13]
+[@15,113:117='float',<'float'>,8:0]
+[@16,119:122='aux6',<IDENFIFIER>,8:6]
+[@17,126:134='0x123.123',<HEX_FLOAT_CONSTANT>,8:13]
+[@18,137:141='float',<'float'>,9:0]
+[@19,143:146='aux7',<IDENFIFIER>,9:6]
+[@20,150:158='0x.123123',<HEX_FLOAT_CONSTANT>,9:13]
+[@21,161:165='float',<'float'>,10:0]
+[@22,167:170='aux8',<IDENFIFIER>,10:6]
+[@23,174:182='0x123123.',<HEX_FLOAT_CONSTANT>,10:13]
+[@24,184:183='<EOF>',<EOF>,10:23]

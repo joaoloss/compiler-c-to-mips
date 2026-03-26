@@ -1,0 +1,6 @@
+line 1:8 token recognition error at: '='
+line 1:10 token recognition error at: '0'
+line 1:11 token recognition error at: ';'
+[@0,0:2='int',<'int'>,1:0]
+[@1,4:6='aux',<IDENFIFIER>,1:4]
+[@2,12:11='<EOF>',<EOF>,1:12]

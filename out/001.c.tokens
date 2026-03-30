@@ -14,6 +14,17 @@ line 9:11 token recognition error at: '='
 line 9:22 token recognition error at: ';'
 line 10:11 token recognition error at: '='
 line 10:22 token recognition error at: ';'
+line 12:10 token recognition error at: '='
+line 12:15 token recognition error at: ';'
+line 13:11 token recognition error at: '='
+line 13:17 token recognition error at: ';'
+line 14:11 token recognition error at: '='
+line 14:17 token recognition error at: ';'
+line 15:11 token recognition error at: '='
+line 15:17 token recognition error at: ';'
+line 16:11 token recognition error at: '='
+line 16:13 token recognition error at: ''\w'
+line 16:16 token recognition error at: '';'
 [@0,0:2='int',<'int'>,1:0]
 [@1,4:7='aux0',<IDENFIFIER>,1:4]
 [@2,11:19='100000000',<INT_CONSTANT>,1:11]
@@ -38,4 +49,18 @@ line 10:22 token recognition error at: ';'
 [@21,161:165='float',<'float'>,10:0]
 [@22,167:170='aux8',<IDENFIFIER>,10:6]
 [@23,174:182='0x123123.',<HEX_FLOAT_CONSTANT>,10:13]
-[@24,184:183='<EOF>',<EOF>,10:23]
+[@24,186:189='char',<'char'>,12:0]
+[@25,191:194='aux9',<IDENFIFIER>,12:5]
+[@26,198:200=''a'',<CHAR_CONSTANT>,12:12]
+[@27,203:206='char',<'char'>,13:0]
+[@28,208:212='aux10',<IDENFIFIER>,13:5]
+[@29,216:219=''\n'',<CHAR_CONSTANT>,13:13]
+[@30,222:225='char',<'char'>,14:0]
+[@31,227:231='aux11',<IDENFIFIER>,14:5]
+[@32,235:238=''\\'',<CHAR_CONSTANT>,14:13]
+[@33,241:244='char',<'char'>,15:0]
+[@34,246:250='aux12',<IDENFIFIER>,15:5]
+[@35,254:257=''\''',<CHAR_CONSTANT>,15:13]
+[@36,260:263='char',<'char'>,16:0]
+[@37,265:269='aux13',<IDENFIFIER>,16:5]
+[@38,278:277='<EOF>',<EOF>,16:18]

@@ -8,6 +8,7 @@ fragment LETTER : [a-zA-Z] ;
 fragment NON_DIGIT : (LETTER | '_') ; 
 fragment HEX_PREFIX : '0' [xX] ;
 fragment HEX_DIGIT : [0-9a-fA-F] ;
+fragment SIMPLE_ESCAPE_SEQ : '\\' ['\\"abfnrtv] ;
 
 BOOL: 'bool' ;
 BREAK: 'break' ;
@@ -46,3 +47,5 @@ HEX_CONSTANT: HEX_PREFIX HEX_DIGIT+ ;
 
 FLOAT_CONSTANT: (DIGIT* '.' DIGIT+ | DIGIT+ '.') ;
 HEX_FLOAT_CONSTANT: HEX_PREFIX (HEX_DIGIT* '.' HEX_DIGIT+ | HEX_DIGIT+ '.' ) ;
+
+CHAR_CONSTANT: '\'' ( ~['\\] | SIMPLE_ESCAPE_SEQ ) '\'' ;

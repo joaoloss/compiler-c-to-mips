@@ -1,2 +1,3 @@
 .antlr/
 lexer/
+.DS_Store

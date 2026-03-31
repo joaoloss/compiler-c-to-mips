@@ -48,4 +48,53 @@ HEX_CONSTANT: HEX_PREFIX HEX_DIGIT+ ;
 FLOAT_CONSTANT: (DIGIT* '.' DIGIT+ | DIGIT+ '.') ;
 HEX_FLOAT_CONSTANT: HEX_PREFIX (HEX_DIGIT* '.' HEX_DIGIT+ | HEX_DIGIT+ '.' ) ;
 
-CHAR_CONSTANT: '\'' ( ~['\\] | SIMPLE_ESCAPE_SEQ ) '\'' ;
+fragment CHAR_HEX_ESCAPE_SEQUENCE: '\\' 'x' HEX_DIGIT+ ;
+CHAR_CONSTANT: '\'' ( ~['\\] | SIMPLE_ESCAPE_SEQ | CHAR_HEX_ESCAPE_SEQUENCE ) '\'' ;
+
+// sodras
+fragment S_CHAR: (~('\\'|'\n'|'"') | SIMPLE_ESCAPE_SEQ );
+fragment CHARACTER_SEQUENCE: S_CHAR+ ;
+STRING_LITERAL: '"' CHARACTER_SEQUENCE '"' ;
+
+L_PAREN: '(' ;
+R_PAREN: ')' ;
+L_BRACE: '{' ;
+R_BRACE: '}' ;
+L_BRACK: '[' ;
+R_BRACK: ']' ;
+DOT: '.' ;
+
+INCREMENT: '++' ;
+DECREMENT: '--' ;
+AMP: '&' ;
+MULTIPLY: '*' ;
+PLUS: '+' ;
+MINUS: '-' ;
+TILDE: '~' ;
+EXCLAMATION: '!' ;
+
+DIV: '/' ;
+MOD: '%' ;
+LT: '<' ;
+GT: '>' ;
+LE: '<=' ;
+GE: '>=' ;
+EQ: '==' ;
+NE: '!=' ;
+AND: '&&' ;
+OR: '||' ;
+
+QUESTION: '?' ;
+COLON: ':' ;
+SEMICOLON: ';' ;
+COMMA: ',' ;
+
+ASSIGN: '=' ;
+MUL_ASSIGN: '*=' ;
+DIV_ASSIGN: '/=' ;
+MOD_ASSIGN: '%=' ;
+ADD_ASSIGN: '+=' ;
+SUB_ASSIGN: '-=' ;
+
+COMMENT_LINE: '//' ~[\n]* ;
+COMMENT_BLOCK: '/*' .*? '*/' ;

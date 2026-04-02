@@ -1,4 +1,5 @@
 int main() {
+    char c1 = 'a';
     int x = 1;
     x++;
     ++x;

@@ -4,14 +4,14 @@ WS : [ \t\n]+ -> skip ;
 
 fragment DIGIT : [0-9] ;
 fragment NON_ZERO_DIGIT : [1-9] ;
-fragment LETTER : [a-zA-Z] ;
+fragment HEX_DIGIT : [0-9a-fA-F] ;
+fragment OCTAL_DIGIT : [0-7] ;
 fragment NON_DIGIT : (LETTER | '_') ; 
 fragment HEX_PREFIX : '0' [xX] ;
-fragment HEX_DIGIT : [0-9a-fA-F] ;
-fragment SIMPLE_ESCAPE_SEQ : '\\' ('\\'|'\''|'"'|'a'|'b'|'f'|'n'|'r'|'t'|'v') ;
 fragment CHAR_HEX_ESCAPE_SEQUENCE: '\\' 'x' HEX_DIGIT+ ;
-fragment S_CHAR: (~('\''|'\\'|'\n'|'"') | SIMPLE_ESCAPE_SEQ );
-fragment CHARACTER_SEQUENCE: S_CHAR* ;
+fragment LETTER : [a-zA-Z] ;
+fragment SIMPLE_ESCAPE_SEQ : '\\' ('\\'|'\''|'"'|'a'|'b'|'f'|'n'|'r'|'t'|'v') ;
+fragment S_CHAR: (~('\''|'\\'|'\n'|'"') | SIMPLE_ESCAPE_SEQ | '\\' '\n' ) ;
 
 BOOL: 'bool' ;
 BREAK: 'break' ;
@@ -45,15 +45,15 @@ WHILE: 'while' ;
 
 IDENFIFIER: NON_DIGIT (NON_DIGIT | DIGIT)* ;
 
-INT_CONSTANT: '0' | (NON_ZERO_DIGIT DIGIT*) ; // Ver como tratar quando é zero (0000, 0001, etc)
+INT_CONSTANT: NON_ZERO_DIGIT DIGIT* ;
 HEX_CONSTANT: HEX_PREFIX HEX_DIGIT+ ;
+OCTAL_CONSTANT: '0' OCTAL_DIGIT* ;
 
 FLOAT_CONSTANT: (DIGIT* '.' DIGIT+ | DIGIT+ '.') ;
-HEX_FLOAT_CONSTANT: HEX_PREFIX (HEX_DIGIT* '.' HEX_DIGIT+ | HEX_DIGIT+ '.' ) ;
 
 CHAR_CONSTANT: '\'' ( ~('\''|'\\') | SIMPLE_ESCAPE_SEQ | CHAR_HEX_ESCAPE_SEQUENCE ) '\'' ;
 
-STRING_LITERAL: '"' CHARACTER_SEQUENCE '"' ;
+STRING_LITERAL: '"' S_CHAR* '"' ;
 
 L_PAREN: '(' ;
 R_PAREN: ')' ;

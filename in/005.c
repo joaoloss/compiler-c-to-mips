@@ -8,4 +8,8 @@ int main() {
 olá");
     printf("\\\" correto\n");
     printf("\\" errado\n");
+    struct Point p1;
+    p1.x = 10;
+    p1.y = 023;
+    p1.z = 3.14;
 }

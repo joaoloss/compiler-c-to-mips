@@ -4,6 +4,8 @@ int ehPar(int n) {
 
 int main() {
     int x = 10;
+    int invalid = 0x12g;
+    int zero = 0;
     char c = '\n';
     while (ehPar(x)) {
         x--;

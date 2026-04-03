@@ -12,14 +12,16 @@ fragment CHAR_HEX_ESCAPE_SEQUENCE: '\\' 'x' HEX_DIGIT+ ;
 fragment LETTER : [a-zA-Z] ;
 fragment SIMPLE_ESCAPE_SEQ : '\\' ('\\'|'\''|'"'|'a'|'b'|'f'|'n'|'r'|'t'|'v') ;
 fragment S_CHAR: (~('\''|'\\'|'\n'|'"') | SIMPLE_ESCAPE_SEQ | '\\' '\n' ) ;
+// Nota: '\n' = escape de nova linha (barra + 'n')
+// '\' + newline = continuação de linha (remove a quebra real)
+// ex: "a\nb" vs "a\
+// b"
+// Portanto, "SIMPLE_ESCAPE_SEQ | '\\' '\n'" em S_CHAR não é uma redundância.
 
 BOOL: 'bool' ;
 BREAK: 'break' ;
-CASE: 'case' ;
 CHAR: 'char' ;
-CONST: 'const' ;
 CONTINUE: 'continue' ;
-DEFAULT: 'default' ;
 DOUBLE: 'double' ;
 ELSE: 'else' ;
 FALSE: 'false' ;
@@ -27,23 +29,18 @@ FLOAT: 'float' ;
 IF: 'if' ;
 
 INT: 'int' ;
-LONG: 'long' ;
 RETURN: 'return' ;
-SHORT: 'short' ;
-SIGNED: 'signed' ;
 SIZEOF: 'sizeof' ;
-STATIC: 'static' ;
 
 STRUCT: 'struct' ;
 TRUE: 'true' ;
 TYPEDEF: 'typedef' ;
 TYPEOF: 'typeof' ;
-UNSIGNED: 'unsigned' ;
 VOID: 'void' ;
 
 WHILE: 'while' ;
 
-IDENFIFIER: NON_DIGIT (NON_DIGIT | DIGIT)* ;
+IDENTIFIER: NON_DIGIT (NON_DIGIT | DIGIT)* ;
 
 INT_CONSTANT: NON_ZERO_DIGIT DIGIT* ;
 HEX_CONSTANT: HEX_PREFIX HEX_DIGIT+ ;
@@ -94,5 +91,7 @@ MOD_ASSIGN: '%=' ;
 ADD_ASSIGN: '+=' ;
 SUB_ASSIGN: '-=' ;
 
-COMMENT_LINE: '//' ~[\n]* ;
+COMMENT_LINE: '//' ~[\n\r]* ;
 COMMENT_BLOCK: '/*' .*? '*/' ;
+
+UNKNOWN: . ;

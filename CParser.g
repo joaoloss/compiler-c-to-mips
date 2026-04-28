@@ -51,8 +51,7 @@ postfix_expression:
 // Lista de argumentos passados em uma chamada de função
 // ex: f(a, b, c)  →  a, b, c
 argument_expression_list:
-  assignment_expression
-  | argument_expression_list COMMA assignment_expression
+  assignment_expression (COMMA assignment_expression)*
   ;
 
 // Expressão com operação aplicada ANTES do operando

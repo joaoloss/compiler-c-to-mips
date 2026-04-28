@@ -48,9 +48,6 @@ postfix_expression:
   | postfix_expression DECREMENT
   ;
 
-
-
-
 // Lista de argumentos passados em uma chamada de função
 // ex: f(a, b, c)  →  a, b, c
 argument_expression_list:

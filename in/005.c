@@ -1,4 +1,4 @@
-typedef struct {
+struct {
     int x, y;
     float z;
 } Point;

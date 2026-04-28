@@ -1,6 +1,13 @@
 int ehPar(int n) {
     return n % 2 == 0;
 }
+struct a {
+    struct b
+    {
+        int x;
+    };
+    int y;
+};
 
 int main() {
     int x = 10;

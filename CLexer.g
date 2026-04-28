@@ -93,7 +93,7 @@ MOD_ASSIGN: '%=' ;
 ADD_ASSIGN: '+=' ;
 SUB_ASSIGN: '-=' ;
 
-COMMENT_LINE: '//' ~[\n\r]* ;
-COMMENT_BLOCK: '/*' .*? '*/' ;
+COMMENT_LINE: '//' ~[\n\r]* -> skip  ;
+COMMENT_BLOCK: '/*' .*? '*/' -> skip ;
 
 UNKNOWN: . ;

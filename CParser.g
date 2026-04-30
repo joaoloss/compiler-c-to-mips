@@ -6,8 +6,12 @@ options {
 
 // Ponto de entrada — o arquivo inteiro
 program:
-    external_declaration+ EOF
+    translation_unit EOF
     ;
+
+translation_unit:
+  external_declaration+
+  ;
 
 // Um item global: função ou declaração de variável/tipo
 // ex: int x = 0;   int f() {}

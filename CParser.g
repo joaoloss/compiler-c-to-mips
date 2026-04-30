@@ -6,16 +6,7 @@ options {
 
 // Ponto de entrada — o arquivo inteiro
 program:
-    translation_unit EOF
-    ;
-
-// Sequência de declarações e funções no nível global
-// ex: int x;  void f() {}  int g() {}
-translation_unit:
-    // MUDEI
-    // external_declaration
-    // | translation_unit external_declaration
-    external_declaration+
+    external_declaration+ EOF
     ;
 
 // Um item global: função ou declaração de variável/tipo
@@ -73,12 +64,11 @@ unary_operator:
   | MINUS
   ;
 
-
 // Conversão explícita de tipo (cast), ou expressão simples sem cast
 // ex: (int)x   (float)y   x
 cast_expression:
   unary_expression
-  | L_PAREN type_name R_PAREN cast_expression
+  | L_PAREN specifier_qualifier_list R_PAREN cast_expression
   ;
 
 // Expressão com *, / ou %
@@ -176,12 +166,6 @@ expression:
   assignment_expression (COMMA assignment_expression)*
   ;
 
-// Expressão cujo valor é conhecido em tempo de compilação
-// ex: 10 + 2   sizeof(int)
-constant_expression:
-  conditional_expression
-  ;
-
 // Declaração de variável ou tipo, terminada em ponto e vírgula
 // ex: int x;   int x = 0, y = 1;   typedef int Inteiro;
 declaration:
@@ -210,7 +194,7 @@ init_declarator_list:
 // ex: x   x = 10
 init_declarator:
   declarator
-  | declarator ASSIGN initializer
+  | declarator ASSIGN assignment_expression
   ;
 
 // Tipo primitivo ou struct
@@ -299,18 +283,6 @@ parameter_list:
 parameter_declaration:
   declaration_specifiers declarator
   | declaration_specifiers
-  ;
-
-// Um tipo sem nome de variável — usado em casts e protótipos
-// ex: (int)   (float)   struct Ponto
-type_name:
-  specifier_qualifier_list
-  ;
-
-// Valor inicial de uma variável: expressão simples
-// ex: = 5
-initializer:
-  assignment_expression
   ;
 
 // Qualquer tipo de instrução executável

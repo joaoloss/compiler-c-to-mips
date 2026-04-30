@@ -19,7 +19,7 @@ external_declaration:
 // Definição completa de função: tipo + nome + parâmetros + corpo
 // ex: int soma(int a, int b) { return a + b; }
 function_definition:
-    declaration_specifiers declarator compound_statement
+    type_specifier declarator compound_statement
     ;
 
 // Expressão mais simples: literal, identificador ou expressão entre parênteses
@@ -74,61 +74,36 @@ cast_expression:
 // Expressão com *, / ou %
 // ex: a * b   x / y   n % 2
 multiplicative_expression:
-  // MUDEI
-  // cast_expression
-  // | multiplicative_expression MULTIPLY cast_expression
-  // | multiplicative_expression DIV cast_expression
-  // | multiplicative_expression MOD cast_expression
   cast_expression ((MULTIPLY | DIV | MOD) cast_expression)*
   ;
 
 // Expressão com + ou -
 // ex: a + b   x - 1
 additive_expression:
-  // MUDEI
-  // multiplicative_expression
-  // | additive_expression PLUS multiplicative_expression
-  // | additive_expression MINUS multiplicative_expression
   multiplicative_expression ((PLUS | MINUS) multiplicative_expression)*
   ;
 
 // Comparação de ordem: <, >, <=, >=
 // ex: x > 0   a <= b
 relational_expression:
-  // MUDEI
-  // additive_expression
-  // | relational_expression LT additive_expression
-  // | relational_expression GT additive_expression
-  // | relational_expression LE additive_expression
-  // | relational_expression GE additive_expression
   additive_expression ((LT | GT | LE | GE) additive_expression)*
   ;
 
 // Comparação de igualdade: == ou !=
 // ex: x == 0   a != b
 equality_expression:
-  // MUDEI
-  // relational_expression
-  // | equality_expression EQ relational_expression
-  // | equality_expression NE relational_expression
   relational_expression ((EQ | NE) relational_expression)*
   ;
 
 // E lógico: verdadeiro somente se AMBOS os lados forem verdadeiros
 // ex: x > 0 && x < 10
 logical_AND_expression:
-  // MUDEI
-  // equality_expression
-  // | logical_AND_expression AND equality_expression
   equality_expression (AND equality_expression)*
   ;
 
 // OU lógico: verdadeiro se PELO MENOS UM lado for verdadeiro
 // ex: x == 0 || x == 1
 logical_OR_expression:
-  // MUDEI
-  // logical_AND_expression
-  // | logical_OR_expression OR logical_AND_expression
   logical_AND_expression (OR logical_AND_expression)*
   ;
 
@@ -160,33 +135,18 @@ assignment_operator:
 // Expressão genérica, incluindo uso do operador vírgula
 // ex: x = 1   a + b   x++, y++
 expression:
-  // MUDEI
-  // assignment_expression
-  // | expression COMMA assignment_expression
   assignment_expression (COMMA assignment_expression)*
   ;
 
 // Declaração de variável ou tipo, terminada em ponto e vírgula
-// ex: int x;   int x = 0, y = 1;   typedef int Inteiro;
+// ex: int x;   int x = 0, y = 1;
 declaration:
-  declaration_specifiers init_declarator_list? SEMICOLON
-  ;
-
-// Um ou mais especificadores antes do nome da variável
-// ex: int   typedef int   struct Ponto
-declaration_specifiers:
-  // MUDEI
-  // type_specifier
-  // | type_specifier declaration_specifiers
-  type_specifier+
+  type_specifier init_declarator_list? SEMICOLON
   ;
 
 // Lista de variáveis declaradas juntas
 // ex: int a, b = 0, c;  →  a, b = 0, c
 init_declarator_list:
-  // MUDEI
-  // init_declarator
-  // | init_declarator_list COMMA init_declarator
   init_declarator (COMMA init_declarator)*
   ;
 
@@ -219,9 +179,6 @@ struct_specifier:
 // Sequência de campos dentro de um struct
 // ex: int x;  float y;
 struct_declaration_list:
-  // MUDEI
-  // struct_declaration
-  // | struct_declaration_list struct_declaration
   struct_declaration+
   ;
 
@@ -234,55 +191,34 @@ struct_declaration:
 // Tipo de um campo dentro de struct
 // ex: int   float   struct S
 specifier_qualifier_list:
-  // MUDEI
-  // type_specifier
-  // | type_specifier specifier_qualifier_list
   type_specifier+
   ;
 
 // Lista de nomes de campos do mesmo tipo dentro do struct
 // ex: int x, y;  →  x, y
 struct_declarator_list:
-  // MUDEI
-  // struct_declarator
-  // | struct_declarator_list COMMA struct_declarator
-  struct_declarator (COMMA struct_declarator)*
-  ;
-
-// Um único campo do struct
-// ex: x   y   z
-struct_declarator:
-  declarator
-  ;
-
-// Nome de variável, função ou agrupamento com parênteses
-// ex: x   f(int a)   (x)
-declarator:
-  direct_declarator
+  declarator (COMMA declarator)*
   ;
 
 // Nome propriamente dito: identificador simples ou função com parâmetros
 // ex: x   f(int a, int b)   (declarator)
-direct_declarator:
+declarator:
   IDENTIFIER
   | L_PAREN declarator R_PAREN
-  | direct_declarator L_PAREN parameter_list? R_PAREN
+  | declarator L_PAREN parameter_list? R_PAREN
   ;
 
 // Lista de parâmetros de uma função
 // ex: int a, float b
 parameter_list:
-  // MUDEI
-  // parameter_declaration
-  // | parameter_list COMMA parameter_declaration
   parameter_declaration (COMMA parameter_declaration)*
   ;
 
 // Um parâmetro: tipo + nome, ou só tipo (em protótipos)
 // ex: int a   float   void
 parameter_declaration:
-  declaration_specifiers declarator
-  | declaration_specifiers
+  type_specifier declarator
+  | type_specifier
   ;
 
 // Qualquer tipo de instrução executável
@@ -304,9 +240,6 @@ compound_statement:
 // Sequência de itens dentro de um bloco
 // ex: int x; x = 1; return x;
 block_item_list:
-  // MUDEI
-  // block_item
-  // | block_item_list block_item
   block_item+
   ;
 

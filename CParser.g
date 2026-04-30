@@ -72,7 +72,7 @@ unary_operator:
 // ex: (int)x   (float)y   x
 cast_expression:
   unary_expression
-  | L_PAREN specifier_qualifier_list R_PAREN cast_expression
+  | L_PAREN type_specifier R_PAREN cast_expression
   ;
 
 // Expressão com *, / ou %
@@ -189,13 +189,7 @@ struct_declaration_list:
 // Uma linha de campos dentro de um struct (mesmo tipo, vários nomes)
 // ex: int x, y;   float z;
 struct_declaration:
-  specifier_qualifier_list struct_declarator_list? SEMICOLON
-  ;
-
-// Tipo de um campo dentro de struct
-// ex: int   float   struct S
-specifier_qualifier_list:
-  type_specifier+
+  type_specifier struct_declarator_list? SEMICOLON
   ;
 
 // Lista de nomes de campos do mesmo tipo dentro do struct
@@ -238,13 +232,7 @@ statement:
 // Bloco de instruções entre chaves
 // ex: { int x = 0; return x; }
 compound_statement:
-  L_BRACE block_item_list? R_BRACE
-  ;
-
-// Sequência de itens dentro de um bloco
-// ex: int x; x = 1; return x;
-block_item_list:
-  block_item+
+  L_BRACE block_item* R_BRACE
   ;
 
 // Um item dentro de um bloco: declaração local ou instrução

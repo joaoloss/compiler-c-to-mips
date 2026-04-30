@@ -14,5 +14,6 @@ int main() {
     int x = add(1, 2);
     if (x > 0) { sayHi(); }
     while (x > 0) { x = x - 1; }
+    int a, b, c, d, e, f, g, h, i, j, k;
     return 0;
 }

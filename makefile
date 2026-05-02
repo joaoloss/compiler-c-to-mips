@@ -3,7 +3,7 @@ JAVAC=javac
 # Comando da JVM
 JAVA=java
 # Caminho para o arquivo JAR do ANTLR
-ANTLR_PATH=/home/actosi/Downloads/compiler-c-to-mips/tools/antlr-4.13.2-complete.jar
+ANTLR_PATH=/Users/joaoloss/Documents/UFES/compiler-c-to-mips/tools/antlr-4.13.2-complete.jar
 # Opção de configuração do CLASSPATH para o ambiente Java
 CLASS_PATH_OPTION=-cp .:$(ANTLR_PATH)
 # Configuração do comando de compilação do ANTLR
@@ -39,7 +39,7 @@ run:
 	for FILE in $(IN_DIR)/*; do \
 		BASENAME=$$(basename $$FILE); \
 		echo "Processing $$BASENAME"; \
-		$(GRUN) $(GRAMMAR_NAME) $(INITIAL_RULE) -tree $$FILE > $(OUT_DIR)/$$BASENAME.tokens 2>&1; \
+		$(GRUN) $(GRAMMAR_NAME) $(INITIAL_RULE) -tree $$FILE > $(OUT_DIR)/$$BASENAME.out 2>&1; \
 	done
 runone:
 	cd $(GEN_PATH) && \

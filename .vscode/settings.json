@@ -1,5 +1,9 @@
 {
     "files.associations": {
         "003.C": "cpp"
-    }
+    },
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "tools/antlr-4.13.2-complete.jar"
+    ]
 }

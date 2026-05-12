@@ -12,7 +12,7 @@ public enum CType {
 	STRUCT_TYPE,
 	VOID_TYPE
 
-    public static CType getVarType(int lexerTokenType)
+    public static CType getType(int lexerTokenType)
     {
 		switch(lexerTokenType) {
 			case CLexer.INT:	return INT_TYPE;
@@ -30,9 +30,7 @@ public enum CType {
 	public String toString() {
 		switch(this) {
 			case INT_TYPE:	return "int";
-			case REAL_TYPE: return "real";
 			case BOOL_TYPE: return "bool";
-			case STR_TYPE: 	return "string";
 			case FLOAT_TYPE: return "float";
 			case DOUBLE_TYPE: return "double";
 			case CHAR_TYPE: return "char";

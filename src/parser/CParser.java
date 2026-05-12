@@ -1974,22 +1974,54 @@ public class CParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class DeclaratorContext extends ParserRuleContext {
-		public TerminalNode IDENTIFIER() { return getToken(CParser.IDENTIFIER, 0); }
+		public DeclaratorContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_declarator; }
+	 
+		public DeclaratorContext() { }
+		public void copyFrom(DeclaratorContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class Function_declaratorContext extends DeclaratorContext {
+		public DeclaratorContext declarator() {
+			return getRuleContext(DeclaratorContext.class,0);
+		}
+		public TerminalNode L_PAREN() { return getToken(CParser.L_PAREN, 0); }
+		public TerminalNode R_PAREN() { return getToken(CParser.R_PAREN, 0); }
+		public Parameter_listContext parameter_list() {
+			return getRuleContext(Parameter_listContext.class,0);
+		}
+		public Function_declaratorContext(DeclaratorContext ctx) { copyFrom(ctx); }
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitFunction_declarator(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class Parenthesized_declaratorContext extends DeclaratorContext {
 		public TerminalNode L_PAREN() { return getToken(CParser.L_PAREN, 0); }
 		public DeclaratorContext declarator() {
 			return getRuleContext(DeclaratorContext.class,0);
 		}
 		public TerminalNode R_PAREN() { return getToken(CParser.R_PAREN, 0); }
-		public Parameter_listContext parameter_list() {
-			return getRuleContext(Parameter_listContext.class,0);
-		}
-		public DeclaratorContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_declarator; }
+		public Parenthesized_declaratorContext(DeclaratorContext ctx) { copyFrom(ctx); }
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitDeclarator(this);
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitParenthesized_declarator(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class Simple_declaratorContext extends DeclaratorContext {
+		public TerminalNode IDENTIFIER() { return getToken(CParser.IDENTIFIER, 0); }
+		public Simple_declaratorContext(DeclaratorContext ctx) { copyFrom(ctx); }
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitSimple_declarator(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -2015,12 +2047,19 @@ public class CParser extends Parser {
 			switch (_input.LA(1)) {
 			case IDENTIFIER:
 				{
+				_localctx = new Simple_declaratorContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+
 				setState(286);
 				match(IDENTIFIER);
 				}
 				break;
 			case L_PAREN:
 				{
+				_localctx = new Parenthesized_declaratorContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
 				setState(287);
 				match(L_PAREN);
 				setState(288);
@@ -2042,7 +2081,7 @@ public class CParser extends Parser {
 					_prevctx = _localctx;
 					{
 					{
-					_localctx = new DeclaratorContext(_parentctx, _parentState);
+					_localctx = new Function_declaratorContext(new DeclaratorContext(_parentctx, _parentState));
 					pushNewRecursionContext(_localctx, _startState, RULE_declarator);
 					setState(293);
 					if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");

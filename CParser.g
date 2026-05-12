@@ -205,9 +205,9 @@ struct_declarator_list:
 // Nome propriamente dito: identificador simples ou função com parâmetros
 // ex: x   f(int a, int b)   (declarator)
 declarator:
-  IDENTIFIER
-  | L_PAREN declarator R_PAREN
-  | declarator L_PAREN parameter_list? R_PAREN
+  IDENTIFIER                                    #simple_declarator
+  | L_PAREN declarator R_PAREN                  #parenthesized_declarator
+  | declarator L_PAREN parameter_list? R_PAREN  #function_declarator
   ;
 
 // Lista de parâmetros de uma função

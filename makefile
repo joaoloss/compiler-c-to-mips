@@ -19,7 +19,7 @@ PARSER_NAME=CParser.g
 # Regra inicial da gramática
 INITIAL_RULE=program
 # Diretório para aonde vão os arquivos gerados
-GEN_PATH=gen
+GEN_PATH=src/parser
 # Diretório de entrada contendo os arquivos de teste
 IN_DIR=../in
 # Diretório de saída para os arquivos de teste processados contendo os tokens identificados para cada arquivo de teste
@@ -29,21 +29,21 @@ OUT_DIR=../out
 all: antlr javac
 # Executa o ANTLR para compilar a gramática
 antlr:
-	$(ANTLR4) -no-listener  -o $(GEN_PATH) $(LEXER_NAME) $(PARSER_NAME)
+	$(ANTLR4) -no-listener -visitor -o $(GEN_PATH) $(LEXER_NAME) $(PARSER_NAME)
 # Executa o javac para compilar os arquivos gerados
 javac:
-	$(JAVAC) $(CLASS_PATH_OPTION) $(GEN_PATH)/*.java
+	$(JAVAC) -d bin $(CLASS_PATH_OPTION) $(GEN_PATH)/*.java
 run:
 	mkdir -p out
 	cd $(GEN_PATH) && \
 	for FILE in $(IN_DIR)/*; do \
 		BASENAME=$$(basename $$FILE); \
 		echo "Processing $$BASENAME"; \
-		$(GRUN) $(GRAMMAR_NAME) $(INITIAL_RULE) -tree $$FILE > $(OUT_DIR)/$$BASENAME.out 2>&1; \
+		$(GRUN) parser.$(GRAMMAR_NAME) $(INITIAL_RULE) -tree $$FILE > $(OUT_DIR)/$$BASENAME.out 2>&1; \
 	done
 runone:
 	cd $(GEN_PATH) && \
-	$(GRUN) $(GRAMMAR_NAME) $(INITIAL_RULE) -gui $(FILE)
+	$(GRUN) parser.$(GRAMMAR_NAME) $(INITIAL_RULE) -gui $(FILE)
 # Remove os arquivos gerados pelo ANTLR
 clean:
 	@rm -rf $(GEN_PATH)

@@ -1,5 +1,9 @@
 parser grammar CParser;
 
+@header {
+  package parser;
+}
+
 options {
   tokenVocab=CLexer;
 }

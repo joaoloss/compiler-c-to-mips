@@ -1,5 +1,9 @@
 lexer grammar CLexer;
 
+@header {
+  package parser;
+}
+
 WS : [ \t\n]+ -> skip ;
 
 fragment DIGIT : [0-9] ;

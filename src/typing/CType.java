@@ -10,14 +10,13 @@ public enum CType {
 	DOUBLE_TYPE,
 	CHAR_TYPE,
 	STRUCT_TYPE,
-	VOID_TYPE
+	VOID_TYPE;
 
     public static CType getType(int lexerTokenType)
     {
 		switch(lexerTokenType) {
 			case CLexer.INT:	return INT_TYPE;
 			case CLexer.BOOL:   return BOOL_TYPE;
-			case CLexer.STRING: return STR_TYPE;
 			case CLexer.FLOAT: 	return FLOAT_TYPE;
 			case CLexer.DOUBLE: return DOUBLE_TYPE;
 			case CLexer.CHAR:   return CHAR_TYPE;

@@ -188,13 +188,6 @@ public interface CParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitFunction_declarator(CParser.Function_declaratorContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code parenthesized_declarator}
-	 * labeled alternative in {@link CParser#declarator}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitParenthesized_declarator(CParser.Parenthesized_declaratorContext ctx);
-	/**
 	 * Visit a parse tree produced by the {@code simple_declarator}
 	 * labeled alternative in {@link CParser#declarator}.
 	 * @param ctx the parse tree

@@ -2,7 +2,10 @@ package checker;
 
 import parser.CParserBaseVisitor;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
@@ -58,25 +61,27 @@ public class SemanticChecker extends CParserBaseVisitor<Void> {
 
     @Override
     public Void visitSimple_declarator(CParser.Simple_declaratorContext ctx) {
-        String id = ctx.IDENTIFIER().getText();
+        System.out.println("Visiting simple_declarator at line " + ctx.IDENTIFIER().getSymbol().getLine());
+        // String id = ctx.IDENTIFIER().getText();
 
-        SymbolTable currentTable = null;
-        int currentStackSize = symbolsTablesStack.size();
-        if (currentStackSize == 0) {
-            currentTable = new SymbolTable();
-        } else {
-            currentTable = symbolsTablesStack.get(currentStackSize - 1);
-        }
+        // SymbolTable currentTable = null;
+        // int currentStackSize = symbolsTablesStack.size();
+        // if (currentStackSize == 0) {
+        //     currentTable = new SymbolTable();
+        // } else {
+        //     currentTable = symbolsTablesStack.get(currentStackSize - 1);
+        // }
 
-        if (currentTable.variables.containsKey(id)
-            || currentTable.functions.containsKey(id)
-            || currentTable.structs.containsKey(id)) {
-            throw new RuntimeException("Error: Identifier '" + id + "' already declared at line " + ctx.IDENTIFIER().getSymbol().getLine());
-        }
-        VarEntry varEntry = new VarEntry();
-        varEntry.varId = id;
-        varEntry.lineDeclared = ctx.IDENTIFIER().getSymbol().getLine();
-        currentTable.variables.put(id, varEntry);
+        // if (currentTable.variables.containsKey(id)
+        //     || currentTable.functions.containsKey(id)
+        //     || currentTable.structs.containsKey(id)) {
+        //     throw new RuntimeException("Error: Identifier '" + id + "' already declared at line " + ctx.IDENTIFIER().getSymbol().getLine());
+        // }
+        // VarEntry varEntry = new VarEntry();
+        // varEntry.varId = id;
+        // varEntry.lineDeclared = ctx.IDENTIFIER().getSymbol().getLine();
+        // currentTable.variables.put(id, varEntry);
+        // return null;
         return null;
     }
 }

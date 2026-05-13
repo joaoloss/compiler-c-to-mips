@@ -1,9 +1,6 @@
-Visiting simple_declarator at line 1
-Visiting simple_declarator at line 1
-Visiting simple_declarator at line 5
-Visiting simple_declarator at line 6
-Visiting simple_declarator at line 7
-Visiting simple_declarator at line 8
-Visiting simple_declarator at line 9
-Visiting simple_declarator at line 10
+Processing declaration of type 'int' at line 6
+Processing declaration of type 'int' at line 7
+Processing declaration of type 'char' at line 8
+Processing declaration of type 'float' at line 9
+Processing declaration of type 'int' at line 10
 Semantic analysis completed successfully.

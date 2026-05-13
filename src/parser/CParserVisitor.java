@@ -145,11 +145,19 @@ public interface CParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitInit_declarator_list(CParser.Init_declarator_listContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CParser#init_declarator}.
+	 * Visit a parse tree produced by the {@code non_initialized_declarator}
+	 * labeled alternative in {@link CParser#init_declarator}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitInit_declarator(CParser.Init_declaratorContext ctx);
+	T visitNon_initialized_declarator(CParser.Non_initialized_declaratorContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code initialized_declarator}
+	 * labeled alternative in {@link CParser#init_declarator}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitInitialized_declarator(CParser.Initialized_declaratorContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CParser#type_specifier}.
 	 * @param ctx the parse tree
@@ -163,30 +171,11 @@ public interface CParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitStruct_specifier(CParser.Struct_specifierContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CParser#struct_declaration_list}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitStruct_declaration_list(CParser.Struct_declaration_listContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link CParser#struct_declaration}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitStruct_declaration(CParser.Struct_declarationContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CParser#struct_declarator_list}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitStruct_declarator_list(CParser.Struct_declarator_listContext ctx);
-	/**
-	 * Visit a parse tree produced by the {@code function_declarator}
-	 * labeled alternative in {@link CParser#declarator}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitFunction_declarator(CParser.Function_declaratorContext ctx);
 	/**
 	 * Visit a parse tree produced by the {@code simple_declarator}
 	 * labeled alternative in {@link CParser#declarator}.
@@ -194,6 +183,13 @@ public interface CParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitSimple_declarator(CParser.Simple_declaratorContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code function_declarator}
+	 * labeled alternative in {@link CParser#declarator}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFunction_declarator(CParser.Function_declaratorContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CParser#parameter_list}.
 	 * @param ctx the parse tree

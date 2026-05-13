@@ -1,4 +1,3 @@
-Visiting simple_declarator at line 1
-Visiting simple_declarator at line 2
-Visiting simple_declarator at line 3
+Processing declaration of type 'char' at line 2
+Processing declaration of type 'int' at line 3
 Semantic analysis completed successfully.

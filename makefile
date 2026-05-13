@@ -33,7 +33,7 @@ antlr:
 # Executa o javac para compilar os arquivos gerados
 javac:
 	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/App.java src/checker/*.java src/typing/*.java $(GEN_PATH)/*.java
-run:
+run: clean all
 	mkdir -p out
 	for FILE in in/*; do \
 		BASENAME=$$(basename $$FILE); \

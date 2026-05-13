@@ -1,12 +1,3 @@
-Visiting simple_declarator at line 4
-Visiting simple_declarator at line 6
-Visiting simple_declarator at line 9
-Visiting simple_declarator at line 9
-Visiting simple_declarator at line 10
-Visiting simple_declarator at line 11
-Visiting simple_declarator at line 12
-Visiting simple_declarator at line 13
-Visiting simple_declarator at line 14
-Visiting simple_declarator at line 30
-Visiting simple_declarator at line 30
-Semantic analysis completed successfully.
+line 5:5 no viable alternative at input 'structa{structb{intx;};'
+line 7:0 mismatched input '}' expecting {';', ','}
+Syntax errors found. Aborting.

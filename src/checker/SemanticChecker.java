@@ -59,29 +59,51 @@ public class SemanticChecker extends CParserBaseVisitor<Void> {
         throw new RuntimeException("Error: Identifier '" + id + "' not declared at line " + t.getLine());
     }
 
+    // @Override
+    // public Void visitSimple_declarator(CParser.Simple_declaratorContext ctx) {
+    //     String id = ctx.IDENTIFIER().getText();
+    //     int line = ctx.IDENTIFIER().getSymbol().getLine();
+    //     String type = ctx.IDENTIFIER().getText();
+    //     System.out.println(type);
+
+    //     System.out.println("Declaring variable '" + id + "' of type '" + CType.getType(type) + "' at line " + line);
+
+    //     SymbolTable currentTable = null;
+    //     int currentStackSize = symbolsTablesStack.size();
+    //     if (currentStackSize == 0) {
+    //         currentTable = new SymbolTable();
+    //     } else {
+    //         currentTable = symbolsTablesStack.get(currentStackSize - 1);
+    //     }
+
+    //     if (currentTable.variables.containsKey(id)
+    //         || currentTable.functions.containsKey(id)
+    //         || currentTable.structs.containsKey(id)) {
+    //         throw new RuntimeException("Error: Identifier '" + id + "' already declared at line " + ctx.IDENTIFIER().getSymbol().getLine());
+    //     }
+    //     VarEntry varEntry = new VarEntry();
+    //     varEntry.varId = id;
+    //     varEntry.type = CType.getType(type);
+    //     varEntry.lineDeclared = ctx.IDENTIFIER().getSymbol().getLine();
+    //     currentTable.variables.put(id, varEntry);
+
+    //     return null;
+    // }
+
     @Override
-    public Void visitSimple_declarator(CParser.Simple_declaratorContext ctx) {
-        System.out.println("Visiting simple_declarator at line " + ctx.IDENTIFIER().getSymbol().getLine());
-        // String id = ctx.IDENTIFIER().getText();
+    public Void visitInit_declarator_list(CParser.Init_declarator_listContext ctx) {
+        for (CParser.Init_declaratorContext initDeclCtx : ctx.init_declarator()) {
+            visit(initDeclCtx);
+        }
+        return null;
+    }
 
-        // SymbolTable currentTable = null;
-        // int currentStackSize = symbolsTablesStack.size();
-        // if (currentStackSize == 0) {
-        //     currentTable = new SymbolTable();
-        // } else {
-        //     currentTable = symbolsTablesStack.get(currentStackSize - 1);
-        // }
-
-        // if (currentTable.variables.containsKey(id)
-        //     || currentTable.functions.containsKey(id)
-        //     || currentTable.structs.containsKey(id)) {
-        //     throw new RuntimeException("Error: Identifier '" + id + "' already declared at line " + ctx.IDENTIFIER().getSymbol().getLine());
-        // }
-        // VarEntry varEntry = new VarEntry();
-        // varEntry.varId = id;
-        // varEntry.lineDeclared = ctx.IDENTIFIER().getSymbol().getLine();
-        // currentTable.variables.put(id, varEntry);
-        // return null;
+    @Override
+    public Void visitDeclaration(CParser.DeclarationContext ctx) {
+        String type = ctx.type_specifier().getText();
+        int line = ctx.getStart().getLine();
+        visit(ctx.init_declarator_list());
+        
         return null;
     }
 }

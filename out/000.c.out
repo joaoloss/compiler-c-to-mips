@@ -1,22 +1,7 @@
-Visiting simple_declarator at line 1
-Visiting simple_declarator at line 1
-Visiting simple_declarator at line 1
-Visiting simple_declarator at line 2
-Visiting simple_declarator at line 3
-Visiting simple_declarator at line 4
-Visiting simple_declarator at line 5
-Visiting simple_declarator at line 9
-Visiting simple_declarator at line 13
-Visiting simple_declarator at line 14
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
-Visiting simple_declarator at line 17
+Processing declaration of type 'char' at line 2
+Processing declaration of type 'float' at line 3
+Processing declaration of type 'int' at line 4
+Processing declaration of type 'int' at line 5
+Processing declaration of type 'int' at line 14
+Processing declaration of type 'int' at line 17
 Semantic analysis completed successfully.

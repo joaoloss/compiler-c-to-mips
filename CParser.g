@@ -161,8 +161,8 @@ init_declarator_list:
 // Um declarador com ou sem valor inicial
 // ex: x   x = 10
 init_declarator:
-  declarator
-  | declarator ASSIGN assignment_expression
+  declarator                                # non_initialized_declarator
+  | declarator ASSIGN assignment_expression # initialized_declarator
   ;
 
 // Tipo primitivo ou struct
@@ -180,33 +180,22 @@ type_specifier:
 // Declaração de struct com corpo ou referência pelo nome
 // ex: struct { int x; float y; }   struct Ponto
 struct_specifier:
-  STRUCT IDENTIFIER? L_BRACE struct_declaration_list R_BRACE
+  STRUCT IDENTIFIER? L_BRACE struct_declaration+ R_BRACE
   | STRUCT IDENTIFIER
-  ;
-
-// Sequência de campos dentro de um struct
-// ex: int x;  float y;
-struct_declaration_list:
-  struct_declaration+
   ;
 
 // Uma linha de campos dentro de um struct (mesmo tipo, vários nomes)
 // ex: int x, y;   float z;
 struct_declaration:
-  type_specifier struct_declarator_list? SEMICOLON
-  ;
-
-// Lista de nomes de campos do mesmo tipo dentro do struct
-// ex: int x, y;  →  x, y
-struct_declarator_list:
-  declarator (COMMA declarator)*
+  type_specifier IDENTIFIER (COMMA IDENTIFIER)* SEMICOLON
   ;
 
 // Nome propriamente dito: identificador simples ou função com parâmetros
-// ex: x   f(int a, int b)   (declarator)
+// ex: x   f(int a, int b)
 declarator:
-  IDENTIFIER                                    #simple_declarator
-  | declarator L_PAREN parameter_list? R_PAREN  #function_declarator
+  IDENTIFIER                                    # simple_declarator
+  | IDENTIFIER L_PAREN parameter_list? R_PAREN  # function_declarator
+  // | L_PAREN declarator R_PAREN                  # parenthesized_declarator
   ;
 
 // Lista de parâmetros de uma função
@@ -218,7 +207,7 @@ parameter_list:
 // Um parâmetro: tipo + nome, ou só tipo (em protótipos)
 // ex: int a   float   void
 parameter_declaration:
-  type_specifier declarator
+  type_specifier IDENTIFIER
   | type_specifier
   ;
 

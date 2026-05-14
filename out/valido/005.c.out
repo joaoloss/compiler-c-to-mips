@@ -1,0 +1,6 @@
+=== Scope 0 (global) ===
+Functions:
+  Entry 0 -- name: square, line: 1, return: int, params: [int]
+  Entry 1 -- name: main, line: 5, return: int, params: []
+Strings table:
+  Entry 0 -- "square(%d) = %d\n"

@@ -1,0 +1,3 @@
+line 10:5 no viable alternative at input 'structa{structb{intx;};'
+line 12:0 mismatched input '}' expecting {';', ','}
+Syntax errors found. Aborting.

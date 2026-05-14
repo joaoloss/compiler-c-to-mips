@@ -1,7 +1,0 @@
-line 2:15 mismatched input ''' expecting {IDENTIFIER, CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 2:18 extraneous input ''' expecting ';'
-line 3:11 no viable alternative at input 'printf("'
-line 3:16 missing ';' at 'escape'
-line 3:22 mismatched input '\' expecting {'(', '.', '++', '--', '*', '+', '-', '/', '%', '<', '>', '<=', '>=', '==', '!=', '&&', '||', ';', ','}
-line 3:24 extraneous input ')' expecting ';'
-Syntax errors found. Aborting.

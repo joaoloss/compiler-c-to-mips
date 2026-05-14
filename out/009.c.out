@@ -1,2 +1,0 @@
-line 7:0 extraneous input '<EOF>' expecting {'bool', 'break', 'char', 'continue', 'double', 'float', 'if', 'int', 'return', 'struct', 'void', 'while', IDENTIFIER, CONSTANT, STRING_LITERAL, '(', '{', '}', '++', '--', '+', '-', '!', ';'}
-Syntax errors found. Aborting.

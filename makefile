@@ -3,7 +3,7 @@ JAVAC=javac
 # Comando da JVM
 JAVA=java
 # Caminho para o arquivo JAR do ANTLR
-ANTLR_PATH=/Users/joaoloss/Documents/UFES/compiler-c-to-mips/tools/antlr-4.13.2-complete.jar
+ANTLR_PATH=/Users/Arthur/Desktop/Compiladores/Trabalho-Compiladores/tools/antlr-4.13.2-complete.jar
 # Opção de configuração do CLASSPATH para o ambiente Java
 CLASS_PATH_OPTION=-cp bin:.:$(ANTLR_PATH)
 # Configuração do comando de compilação do ANTLR
@@ -34,11 +34,15 @@ antlr:
 javac:
 	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/App.java src/checker/*.java src/typing/*.java $(GEN_PATH)/*.java
 run: clean all
-	mkdir -p out
-	for FILE in in/*; do \
-		BASENAME=$$(basename $$FILE); \
-		echo "Processing $$BASENAME"; \
-		$(JAVA) $(CLASS_PATH_OPTION) App $$FILE > out/$$BASENAME.out 2>&1; \
+	rm -rf out
+	for DIR in valido lexico sintatico semantico; do \
+		mkdir -p out/$$DIR; \
+		for FILE in in/$$DIR/*.c; do \
+			[ -f "$$FILE" ] || continue; \
+			BASENAME=$$(basename $$FILE); \
+			echo "Processing $$DIR/$$BASENAME"; \
+			$(JAVA) $(CLASS_PATH_OPTION) App $$FILE > out/$$DIR/$$BASENAME.out 2>&1; \
+		done; \
 	done
 runone:
 	cd $(GEN_PATH) && \

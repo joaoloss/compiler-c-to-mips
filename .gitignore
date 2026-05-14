@@ -3,3 +3,7 @@ lexer/
 .DS_Store
 gen/
 bin/
+ezlang-analise-semantica-alternativa/
+.vscode/
+.claude
+out/

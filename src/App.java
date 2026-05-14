@@ -6,7 +6,7 @@ import checker.*;
 import parser.*;
 
 public class App {
-    
+
     public static void main(String[] args) throws IOException {
         CharStream input = CharStreams.fromFileName(args[0]);
         CLexer lexer = new CLexer(input);
@@ -19,10 +19,10 @@ public class App {
             return;
         }
 
-        SemanticChecker semanticChecker = new SemanticChecker();
+        SemanticChecker checker = new SemanticChecker();
         try {
-            semanticChecker.visit(tree);
-            System.out.println("Semantic analysis completed successfully.");
+            checker.visit(tree);
+            checker.printTables();
         } catch (RuntimeException e) {
             System.err.println(e.getMessage());
         }

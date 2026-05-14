@@ -1,0 +1,7 @@
+=== Scope 0 (global) ===
+Functions:
+  Entry 0 -- name: add, line: 1, return: int, params: [int, int]
+  Entry 1 -- name: sayHi, line: 9, return: void, params: []
+  Entry 2 -- name: main, line: 13, return: int, params: []
+Strings table:
+  Entry 0 -- "Hi\n"

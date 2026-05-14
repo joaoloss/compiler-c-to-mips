@@ -1,5 +1,1 @@
-line 7:16 no viable alternative at input 'add(1'
-line 7:19 mismatched input '2' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 7:22 mismatched input '3' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 8:11 extraneous input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!', ';'}
-Syntax errors found. Aborting.
+SEMANTIC ERROR (7): function 'add' expects 2 argument(s) but got 3.

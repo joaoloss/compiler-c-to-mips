@@ -1,11 +1,7 @@
-line 2:13 mismatched input ''a'' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 3:14 mismatched input '2.2' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 4:12 mismatched input '0x03' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 5:12 mismatched input '2' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 14:16 no viable alternative at input 'add(1'
-line 14:19 mismatched input '2' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 15:12 no viable alternative at input 'if(x>0'
-line 16:15 no viable alternative at input 'x>0'
-line 16:28 no viable alternative at input 'x-1'
-line 18:11 extraneous input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!', ';'}
-Syntax errors found. Aborting.
+=== Scope 0 (global) ===
+Functions:
+  Entry 0 -- name: add, line: 1, return: int, params: [int, int]
+  Entry 1 -- name: sayHi, line: 9, return: void, params: []
+  Entry 2 -- name: main, line: 13, return: int, params: []
+Strings table:
+  Entry 0 -- "Hi\n"

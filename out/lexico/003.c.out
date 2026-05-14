@@ -4,5 +4,4 @@ line 4:11 no viable alternative at input 'printf("'
 line 4:16 missing ';' at 'escape'
 line 4:22 mismatched input '\' expecting {'(', '.', '++', '--', '*', '+', '-', '/', '%', '<', '>', '<=', '>=', '==', '!=', '&&', '||', ';', ','}
 line 4:24 extraneous input ')' expecting ';'
-line 5:11 extraneous input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!', ';'}
 Syntax errors found. Aborting.

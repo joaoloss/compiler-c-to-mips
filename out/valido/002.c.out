@@ -1,2 +1,6 @@
-line 8:11 extraneous input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!', ';'}
-Syntax errors found. Aborting.
+=== Scope 0 (global) ===
+Functions:
+  Entry 0 -- name: sayHello, line: 2, return: void, params: []
+  Entry 1 -- name: main, line: 6, return: int, params: []
+Strings table:
+  Entry 0 -- "Hello, World!\n"

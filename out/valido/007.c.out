@@ -1,5 +1,5 @@
-line 9:10 mismatched input '10' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 10:10 mismatched input '20' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 11:10 mismatched input '3.14' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 12:11 extraneous input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!', ';'}
-Syntax errors found. Aborting.
+=== Scope 0 (global) ===
+Functions:
+  Entry 0 -- name: main, line: 7, return: int, params: []
+Structs:
+  Entry 0 -- name: Point, line: 1, fields: {x=int, y=int, z=float}

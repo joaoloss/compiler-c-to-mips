@@ -1,5 +1,3 @@
-line 4:12 extraneous input '10' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 4:17 no viable alternative at input '+2'
-line 5:17 no viable alternative at input '(a+5'
-line 8:11 extraneous input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!', ';'}
-Syntax errors found. Aborting.
+=== Scope 0 (global) ===
+Functions:
+  Entry 0 -- name: main, line: 3, return: int, params: []

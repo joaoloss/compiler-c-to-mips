@@ -1,6 +1,1 @@
-line 4:12 mismatched input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 5:15 no viable alternative at input 'x<10'
-line 6:16 no viable alternative at input 'x+1'
-line 7:17 no viable alternative at input 'if(x==5'
-line 12:11 extraneous input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!', ';'}
-Syntax errors found. Aborting.
+SEMANTIC ERROR (11): continue outside loop.

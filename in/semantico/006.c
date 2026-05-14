@@ -1,0 +1,9 @@
+int main() {
+    int x = 0;
+    if (x == 0) {
+        int y = 1;
+        int a = y; // Válido: variável y é visível dentro do bloco if
+    }
+    x = y; // Erro semântico: variável y não é visível fora do bloco if
+    return 0;
+}

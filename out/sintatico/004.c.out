@@ -1,2 +1,4 @@
-line 4:15 no viable alternative at input '2+;'
+line 3:12 mismatched input '5' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
+line 4:12 extraneous input '2' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
+line 4:15 no viable alternative at input '+;'
 Syntax errors found. Aborting.

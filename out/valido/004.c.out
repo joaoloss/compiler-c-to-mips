@@ -1,3 +1,7 @@
-=== Scope 0 (global) ===
-Functions:
-  Entry 0 -- name: main, line: 1, return: int, params: []
+line 2:14 mismatched input ''a'' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
+line 3:12 mismatched input '1' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
+line 6:9 mismatched input '5' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
+line 7:9 mismatched input '2' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
+line 8:13 no viable alternative at input 'if(x==0'
+line 13:11 extraneous input '0' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!', ';'}
+Syntax errors found. Aborting.

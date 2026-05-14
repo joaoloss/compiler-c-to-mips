@@ -1,1 +1,2 @@
-SEMANTIC ERROR (4): identifier 'y' was not declared.
+line 3:12 mismatched input '1' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
+Syntax errors found. Aborting.

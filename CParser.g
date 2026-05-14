@@ -34,7 +34,9 @@ function_definition:
 // ex: x   42   "ola"   (x + 1)
 primary_expression:
     IDENTIFIER
-    | CONSTANT
+    | INTEGER_CONSTANT
+    | FLOAT_CONSTANT
+    | CHAR_CONSTANT
     | STRING_LITERAL
     | '(' expression ')'
     ;

@@ -309,10 +309,9 @@ public class SemanticChecker extends CParserBaseVisitor<CType> {
     @Override
     public CType visitJump_statement(CParser.Jump_statementContext ctx) {
         int line = ctx.getStart().getLine();
-        if (ctx.BREAK() != null || ctx.CONTINUE() != null) {
-            if (loopDepth == 0) {
-                semanticError(line, (ctx.BREAK() != null ? "break" : "continue") + " outside loop.");
-            }
+        boolean isOutsideLoop = loopDepth == 0;
+        if ((ctx.BREAK() != null || ctx.CONTINUE() != null) && isOutsideLoop) {
+            semanticError(line, (ctx.BREAK() != null ? "break" : "continue") + " outside loop.");
         }
         if (ctx.RETURN() != null && ctx.expression() != null) {
             visit(ctx.expression());
@@ -332,10 +331,14 @@ public class SemanticChecker extends CParserBaseVisitor<CType> {
             checkEntry(ctx.IDENTIFIER().getSymbol());
             return lookupType(ctx.IDENTIFIER().getSymbol());
         }
-        if (ctx.CONSTANT() != null) {
-            // Distingue inteiro de float pela presença de ponto decimal
-            String text = ctx.CONSTANT().getText();
-            return text.contains(".") ? CType.FLOAT_TYPE : CType.INT_TYPE;
+        if (ctx.INTEGER_CONSTANT() != null) {
+            return CType.INT_TYPE;
+        }
+        if (ctx.FLOAT_CONSTANT() != null) {
+            return CType.FLOAT_TYPE;
+        }
+        if (ctx.CHAR_CONSTANT() != null) {
+            return CType.CHAR_TYPE;
         }
         if (ctx.STRING_LITERAL() != null) {
             stringsTable.add(ctx.STRING_LITERAL().getText());

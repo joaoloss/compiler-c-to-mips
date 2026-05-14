@@ -1,5 +1,5 @@
 int add(int a, int b) {
-    char x = '2';
+    char x = 'a';
     float c = 2.2;
     int d = 0x03;
     int e = 2;

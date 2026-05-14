@@ -47,6 +47,9 @@ public class SemanticChecker extends CParserBaseVisitor<CType> {
 
     // Pilha de escopos: topo = escopo atual, base (índice 0) = escopo global
     private final Stack<SymbolTable> symbolsTablesStack = new Stack<>();
+
+    // A tabela de strings é global e acumulativa por questão de simplicidade e eficiência (strings
+    // literais são imutáveis e podem ser compartilhadas entre escopos)
     private final Set<String> stringsTable = new LinkedHashSet<>();
 
     // Propagam contexto entre visitantes que não conseguem passar valores diretamente
@@ -62,10 +65,11 @@ public class SemanticChecker extends CParserBaseVisitor<CType> {
         throw new RuntimeException("SEMANTIC ERROR (" + line + "): " + msg);
     }
 
-    // Busca o identificador de dentro para fora na pilha de escopos (escopo léxico)
+    // Busca o identificador de dentro para fora na pilha de escopos
     private void checkEntry(Token t) {
         String id = t.getText();
-        for (int i = symbolsTablesStack.size() - 1; i >= 0; i--) {
+        int currentScope = symbolsTablesStack.size() - 1;
+        for (int i = currentScope; i >= 0; i--) {
             SymbolTable st = symbolsTablesStack.get(i);
             if (st.variables.containsKey(id) || st.functions.containsKey(id) || st.structs.containsKey(id)) {
                 return;
@@ -77,7 +81,8 @@ public class SemanticChecker extends CParserBaseVisitor<CType> {
     // Mesma busca de checkEntry, mas retorna o tipo da entrada encontrada
     private CType lookupType(Token t) {
         String id = t.getText();
-        for (int i = symbolsTablesStack.size() - 1; i >= 0; i--) {
+        int currentScope = symbolsTablesStack.size() - 1;
+        for (int i = currentScope; i >= 0; i--) {
             SymbolTable st = symbolsTablesStack.get(i);
             if (st.variables.containsKey(id)) return st.variables.get(id).type;
             if (st.functions.containsKey(id)) return st.functions.get(id).returnType;
@@ -87,15 +92,18 @@ public class SemanticChecker extends CParserBaseVisitor<CType> {
     }
 
     private FuncEntry lookupFunc(String id) {
-        for (int i = symbolsTablesStack.size() - 1; i >= 0; i--) {
-            if (symbolsTablesStack.get(i).functions.containsKey(id))
-                return symbolsTablesStack.get(i).functions.get(id);
+        int currentScope = symbolsTablesStack.size() - 1;
+        for (int i = currentScope; i >= 0; i--) {
+            SymbolTable st = symbolsTablesStack.get(i);
+            if (st.functions.containsKey(id))
+                return st.functions.get(id);
         }
         return null;
     }
 
     // Registra variável apenas no escopo atual (topo da pilha).
-    // Redeclaração no mesmo escopo é erro; shadowing em escopos externos é permitido.
+    // Redeclaração no mesmo escopo é erro.
+    // Shadowing em escopos externos é permitido.
     private void declareVar(String id, CType type, int line) {
         SymbolTable current = symbolsTablesStack.peek();
         if (current.variables.containsKey(id)) {
@@ -133,7 +141,7 @@ public class SemanticChecker extends CParserBaseVisitor<CType> {
             visit(ctx.init_declarator_list());
         }
         return null;
-    }
+    }   
 
     // Declarador sem valor inicial: "int x;" ou protótipo "int f(int a);"
     @Override

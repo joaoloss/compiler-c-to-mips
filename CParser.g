@@ -195,7 +195,6 @@ struct_declaration:
 declarator:
   IDENTIFIER                                    # simple_declarator
   | IDENTIFIER L_PAREN parameter_list? R_PAREN  # function_declarator
-  // | L_PAREN declarator R_PAREN                  # parenthesized_declarator
   ;
 
 // Lista de parâmetros de uma função

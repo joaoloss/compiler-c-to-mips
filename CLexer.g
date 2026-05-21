@@ -22,7 +22,6 @@ fragment S_CHAR: (~('\''|'\\'|'\n'|'"') | SIMPLE_ESCAPE_SEQ | '\\' '\n' ) ;
 // b"
 // Portanto, "SIMPLE_ESCAPE_SEQ | '\\' '\n'" em S_CHAR não é uma redundância.
 
-BOOL: 'bool' ;
 BREAK: 'break' ;
 CHAR: 'char' ;
 CONTINUE: 'continue' ;

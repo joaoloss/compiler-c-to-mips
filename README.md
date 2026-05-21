@@ -38,3 +38,32 @@ make run
 ```bash
 make clean
 ```
+
+## Análise semântica e tipagem
+
+O `SemanticChecker` implementa um recorte simplificado da tipagem de C usando apenas os tipos e operadores descritos em `CLexer.g` e `CParser.g`.
+
+- Tipos aritméticos aceitos: `char`, `int`, `float` e `double`.
+- Operações aritméticas usam promoção inteira (`char` vira `int`) e conversão aritmética usual: `double` domina `float`, e `float` domina `int`.
+- Atribuições, `return` e argumentos de funções declaradas aceitam conversões aritméticas implícitas inclusive com narrowing. Por exemplo, `char c = 97.8;` é aceito.
+- O operador `%` só aceita inteiros após promoção, então `char % int` é aceito e `float % int` é erro.
+- `struct` não participa de operações aritméticas, relacionais ou lógicas. Acesso a campo por `.` é tipado pelo campo declarado, como `p.x = 10;`.
+- Literais de string são permitidos apenas como argumentos de chamadas, mantendo casos como `printf("Hi\n");`. Usos como `char c = "x";` ou `"x" + 1` são erros.
+
+Exemplos válidos:
+
+```c
+float x = 1 + 2.5;
+double y = x + 3.0;
+char c = 97.8;
+if (c < 128) { printf("ok\n"); }
+```
+
+Exemplos inválidos:
+
+```c
+float x = 3.5 % 2;
+struct Point p;
+int y = p + 1;
+char c = "x";
+```

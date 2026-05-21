@@ -84,7 +84,8 @@ cast_expression:
 // Expressão com *, / ou %
 // ex: a * b   x / y   n % 2
 multiplicative_expression:
-  cast_expression ((MULTIPLY | DIV | MOD) cast_expression)*
+  cast_expression ((MULTIPLY | DIV) cast_expression)* # multiplicacao_divisao
+  | cast_expression ((MOD) cast_expression)* # modulo
   ;
 
 // Expressão com + ou -
@@ -168,14 +169,13 @@ init_declarator:
   ;
 
 // Tipo primitivo ou struct
-// ex: int   float   char   bool   void   struct Ponto
+// ex: int   float   char    void   struct Ponto
 type_specifier:
   VOID
   | CHAR
   | INT
   | FLOAT
   | DOUBLE
-  | BOOL
   | struct_specifier
   ;
 

@@ -8,6 +8,6 @@ int main() {
     char newline = '\n';
     float pi = 3.14159;
     int oct = 071;
-    printf("square(%d) = %d\n", a, b);
+    printf("square(1) = %d\n", a, b);
     return 0;
 }

@@ -50,6 +50,39 @@ O `SemanticChecker` implementa um recorte simplificado da tipagem de C usando ap
 - `struct` não participa de operações aritméticas, relacionais ou lógicas. Acesso a campo por `.` é tipado pelo campo declarado, como `p.x = 10;`.
 - Literais de string são permitidos apenas como argumentos de chamadas, mantendo casos como `printf("Hi\n");`. Usos como `char c = "x";` ou `"x" + 1` são erros.
 
+### Fluxo do verificador de tipos
+
+O `SemanticChecker` é um visitor da parse tree gerada pelo ANTLR. Cada método `visit...` decide se apenas percorre os filhos, registra símbolos, ou calcula o tipo de uma expressão. O tipo retornado pelas expressões é um `TypeInfo`, que encapsula o `CType` básico e, no caso de structs, também o nome da struct. Isso é necessário para diferenciar `struct Point` de outra struct e para resolver campos como `p.x`.
+
+O fluxo geral é:
+
+1. `visitProgram` cria o escopo global e inicia a visita da árvore.
+2. Declarações passam por `visitDeclaration`, que calcula o tipo declarado com `typeFromSpecifier`.
+3. Declaradores registram variáveis ou protótipos:
+   - `visitNon_initialized_declarator` registra variáveis sem inicialização ou protótipos de função.
+   - `visitInitialized_declarator` registra a variável, visita a expressão inicializadora e valida se o valor pode ser convertido para o tipo declarado.
+4. Funções passam por `visitFunction_definition`, que registra a função no escopo global, cria o escopo dos parâmetros, define `currentFuncReturnType` e visita o corpo.
+5. Blocos passam por `visitCompound_statement`, que empilha e desempilha escopos locais.
+6. Statements de controle validam contexto:
+   - `visitSelection_statement` e `visitIteration_statement` verificam se a condição é escalar aritmética.
+   - `visitJump_statement` valida `break`/`continue` dentro de laços e compara `return` com o tipo de retorno atual.
+7. Expressões são avaliadas de baixo para cima:
+   - literais e identificadores retornam seus tipos em `visitPrimary_expression`;
+   - chamadas, acesso a campo e `++/--` são tratados em `visitPostfix_expression`;
+   - unários e casts são tratados em `visitUnary_expression` e `visitCast_expression`;
+   - operadores binários combinam o tipo dos filhos usando `arithmeticResult`, `moduloResult` ou validações específicas;
+   - atribuições são tratadas em `visitAssignment_expression`, que valida se o lado esquerdo é atribuível e se o lado direito é compatível.
+
+As funções auxiliares centralizam as decisões de tipagem:
+
+- `canImplicitlyConvert` define quando atribuição, `return` e argumento de função são aceitos. No recorte atual, qualquer conversão entre tipos aritméticos é aceita, inclusive narrowing.
+- `arithmeticResult` aplica a conversão aritmética usual para `+`, `-`, `*`, `/` e comparações.
+- `moduloResult` restringe `%` a `char` e `int`.
+- `checkScalarCondition` valida condições de `if`, `while`, `!` e ternário.
+- `typeError` padroniza mensagens com `LHS` e `RHS`, isto é, lado esquerdo e lado direito do operador.
+
+Em resumo, o checker registra nomes descendo pela árvore, mas infere tipos voltando das expressões filhas para as expressões pai. Quando uma expressão pai combina dois tipos incompatíveis, ou quando um statement usa um tipo inválido no seu contexto, o checker interrompe a execução com `SEMANTIC ERROR`.
+
 Exemplos válidos:
 
 ```c

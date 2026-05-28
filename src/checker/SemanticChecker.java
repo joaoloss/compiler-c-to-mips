@@ -182,6 +182,7 @@ public class SemanticChecker extends CParserBaseVisitor<SemanticChecker.TypeInfo
     }
 
     // Verifica se um tipo pode ser usado em contexto condicional.
+    // MUDAR nomenclatura
     private void checkScalarCondition(int line, String command, TypeInfo type) {
         if (type == null || type.isUnknown()) return;
         if (!type.isArithmetic()) {

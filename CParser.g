@@ -44,11 +44,11 @@ primary_expression:
 // Expressão com operação aplicada APÓS o operando
 // ex: x++   x--   f(a, b)   p.campo
 postfix_expression:
-  primary_expression
-  | postfix_expression DOT IDENTIFIER
-  | postfix_expression L_PAREN argument_expression_list? R_PAREN
-  | postfix_expression INCREMENT
-  | postfix_expression DECREMENT
+  primary_expression                                             # primary
+  | postfix_expression DOT IDENTIFIER                            # struct_field_access
+  | postfix_expression L_PAREN argument_expression_list? R_PAREN # function_call
+  | postfix_expression INCREMENT                                 # increment
+  | postfix_expression DECREMENT                                 # decrement
   ;
 
 // Lista de argumentos passados em uma chamada de função

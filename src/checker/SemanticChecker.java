@@ -588,93 +588,105 @@ public class SemanticChecker extends CParserBaseVisitor<SemanticChecker.TypeInfo
         return TypeInfo.UNKNOWN;
     }
 
-    // Processa postfix_expression.
     @Override
-    public TypeInfo visitPostfix_expression(CParser.Postfix_expressionContext ctx) {
-        if (ctx.L_PAREN() != null) {
-            String funcName = getFuncNameFromPostfix(ctx.postfix_expression());
-            FuncEntry func = funcName != null ? lookupFunc(funcName) : null;
+    public TypeInfo visitPrimary(CParser.PrimaryContext ctx) {
+        return visit(ctx.primary_expression());
+    }
 
-            int argCount = ctx.argument_expression_list() != null
-                ? ctx.argument_expression_list().assignment_expression().size() : 0;
-            if (func != null && argCount != func.paramTypes.size()) {
-                semanticError(ctx.getStart().getLine(),
-                    "function '" + funcName + "' expects " + func.paramTypes.size()
-                    + " argument(s) but got " + argCount + ".");
+    @Override
+    public TypeInfo visitFunction_call(CParser.Function_callContext ctx) {
+        String funcName = getFuncNameFromPostfix(ctx.postfix_expression());
+        FuncEntry func = funcName != null ? lookupFunc(funcName) : null;
+
+        int argCount = ctx.argument_expression_list() != null
+            ? ctx.argument_expression_list().assignment_expression().size() : 0;
+        if (func != null && argCount != func.paramTypes.size()) {
+            semanticError(ctx.getStart().getLine(),
+                "function '" + funcName + "' expects " + func.paramTypes.size()
+                + " argument(s) but got " + argCount + ".");
+        }
+
+        List<TypeInfo> argTypes = new ArrayList<>();
+        if (ctx.argument_expression_list() != null) {
+            callArgumentDepth++;
+            try {
+                for (CParser.Assignment_expressionContext arg :
+                        ctx.argument_expression_list().assignment_expression()) {
+                    argTypes.add(visit(arg));
+                }
+            } finally {
+                callArgumentDepth--;
             }
+        }
 
-            List<TypeInfo> argTypes = new ArrayList<>();
-            if (ctx.argument_expression_list() != null) {
-                callArgumentDepth++;
-                try {
-                    for (CParser.Assignment_expressionContext arg :
-                            ctx.argument_expression_list().assignment_expression()) {
-                        argTypes.add(visit(arg));
-                    }
-                } finally {
-                    callArgumentDepth--;
+        if (func != null) {
+            for (int i = 0; i < argTypes.size(); i++) {
+                TypeInfo expected = func.paramTypes.get(i);
+                TypeInfo actual = argTypes.get(i);
+                if (!canImplicitlyConvert(expected, actual)) {
+                    semanticError(ctx.getStart().getLine(),
+                        "function '" + funcName + "' argument " + (i + 1)
+                        + " expects '" + expected + "' but got '" + actual + "'.");
                 }
             }
-
-            if (func != null) {
-                for (int i = 0; i < argTypes.size(); i++) {
-                    TypeInfo expected = func.paramTypes.get(i);
-                    TypeInfo actual = argTypes.get(i);
-                    if (!canImplicitlyConvert(expected, actual)) {
-                        semanticError(ctx.getStart().getLine(),
-                            "function '" + funcName + "' argument " + (i + 1)
-                            + " expects '" + expected + "' but got '" + actual + "'.");
-                    }
-                }
-                return func.returnType;
-            }
-
-            if (funcName == null) {
-                visit(ctx.postfix_expression());
-            }
-            // Funções externas não declaradas, como printf, são aceitas sem assinatura.
-            return TypeInfo.INT;
+            return func.returnType;
         }
 
-        if (ctx.DOT() != null) {
-            TypeInfo baseType = visit(ctx.postfix_expression());
-            if (baseType == null || !baseType.isStruct()) {
-                semanticError(ctx.DOT().getSymbol().getLine(),
-                    "operator '.' requires struct operand, got '" + baseType + "'.");
-            }
+        if (funcName == null) {
+            visit(ctx.postfix_expression());
+        }
+        // Funções externas não declaradas, como printf, são aceitas sem assinatura.
+        return TypeInfo.INT;
+    }
 
-            StructEntry struct = lookupStruct(baseType.structName);
-            if (struct == null) {
-                semanticError(ctx.DOT().getSymbol().getLine(),
-                    "struct '" + baseType + "' has no known fields.");
-            }
-
-            String fieldName = ctx.IDENTIFIER().getText();
-            if (!struct.fields.containsKey(fieldName)) {
-                semanticError(ctx.IDENTIFIER().getSymbol().getLine(),
-                    "struct '" + baseType + "' has no field named '" + fieldName + "'.");
-            }
-            return struct.fields.get(fieldName);
+    @Override
+    public TypeInfo visitStruct_field_access(CParser.Struct_field_accessContext ctx) {
+        TypeInfo baseType = visit(ctx.postfix_expression());
+        if (baseType == null || !baseType.isStruct()) {
+            semanticError(ctx.DOT().getSymbol().getLine(),
+                "operator '.' requires struct operand, got '" + baseType + "'.");
         }
 
-        if (ctx.INCREMENT() != null || ctx.DECREMENT() != null) {
-            TypeInfo targetType = visit(ctx.postfix_expression());
-            Token op = ctx.INCREMENT() != null ? ctx.INCREMENT().getSymbol() : ctx.DECREMENT().getSymbol();
-            if (!isAssignablePostfix(ctx.postfix_expression())) {
-                semanticError(op.getLine(), "operand of '" + op.getText() + "' is not assignable.");
-            }
-            if (targetType == null || !targetType.isArithmetic()) {
-                semanticError(op.getLine(), "incompatible type for operator '" + op.getText()
-                    + "', operand is '" + targetType + "'.");
-            }
-            return targetType;
+        StructEntry struct = lookupStruct(baseType.structName);
+        if (struct == null) {
+            semanticError(ctx.DOT().getSymbol().getLine(),
+                "struct '" + baseType + "' has no known fields.");
         }
 
-        if (ctx.primary_expression() != null) {
-            return visit(ctx.primary_expression());
+        String fieldName = ctx.IDENTIFIER().getText();
+        if (!struct.fields.containsKey(fieldName)) {
+            semanticError(ctx.IDENTIFIER().getSymbol().getLine(),
+                "struct '" + baseType + "' has no field named '" + fieldName + "'.");
         }
+        return struct.fields.get(fieldName);
+    }
 
-        return visitChildren(ctx);
+    @Override
+    public TypeInfo visitIncrement(CParser.IncrementContext ctx) {
+        TypeInfo targetType = visit(ctx.postfix_expression());
+        Token op = ctx.INCREMENT().getSymbol();
+        if (!isAssignablePostfix(ctx.postfix_expression())) {
+            semanticError(op.getLine(), "operand of '" + op.getText() + "' is not assignable.");
+        }
+        if (targetType == null || !targetType.isArithmetic()) {
+            semanticError(op.getLine(), "incompatible type for operator '" + op.getText()
+                + "', operand is '" + targetType + "'.");
+        }
+        return targetType;
+    }
+
+    @Override
+    public TypeInfo visitDecrement(CParser.DecrementContext ctx) {
+        TypeInfo targetType = visit(ctx.postfix_expression());
+        Token op = ctx.DECREMENT().getSymbol();
+        if (!isAssignablePostfix(ctx.postfix_expression())) {
+            semanticError(op.getLine(), "operand of '" + op.getText() + "' is not assignable.");
+        }
+        if (targetType == null || !targetType.isArithmetic()) {
+            semanticError(op.getLine(), "incompatible type for operator '" + op.getText()
+                + "', operand is '" + targetType + "'.");
+        }
+        return targetType;
     }
 
     // Processa unary_expression.
@@ -907,11 +919,11 @@ public class SemanticChecker extends CParserBaseVisitor<SemanticChecker.TypeInfo
     // Verifica se uma postfix_expression é atribuível.
     private boolean isAssignablePostfix(CParser.Postfix_expressionContext ctx) {
         if (ctx == null) return false;
-        if (ctx.primary_expression() != null) {
-            return isAssignablePrimary(ctx.primary_expression());
+        if (ctx instanceof CParser.PrimaryContext) {
+            return isAssignablePrimary(((CParser.PrimaryContext) ctx).primary_expression());
         }
-        if (ctx.DOT() != null) {
-            return isAssignablePostfix(ctx.postfix_expression());
+        if (ctx instanceof CParser.Struct_field_accessContext) {
+            return isAssignablePostfix(((CParser.Struct_field_accessContext) ctx).postfix_expression());
         }
         return false;
     }
@@ -927,13 +939,13 @@ public class SemanticChecker extends CParserBaseVisitor<SemanticChecker.TypeInfo
     // Tenta extrair o nome de uma chamada direta.
     private String getFuncNameFromPostfix(CParser.Postfix_expressionContext ctx) {
         if (ctx == null) return null;
-        if (ctx.primary_expression() != null && ctx.primary_expression().IDENTIFIER() != null) {
-            return ctx.primary_expression().IDENTIFIER().getText();
+        if (ctx instanceof CParser.PrimaryContext) {
+            CParser.PrimaryContext primary = (CParser.PrimaryContext) ctx;
+            if (primary.primary_expression() != null && primary.primary_expression().IDENTIFIER() != null) {
+                return primary.primary_expression().IDENTIFIER().getText();
+            }
         }
-        if (ctx.DOT() != null || ctx.INCREMENT() != null || ctx.DECREMENT() != null || ctx.L_PAREN() != null) {
-            return null;
-        }
-        return getFuncNameFromPostfix(ctx.postfix_expression());
+        return null;
     }
 
     // -------------------------------------------------------------------------

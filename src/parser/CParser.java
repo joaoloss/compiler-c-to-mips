@@ -421,28 +421,82 @@ public class CParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class Postfix_expressionContext extends ParserRuleContext {
-		public Primary_expressionContext primary_expression() {
-			return getRuleContext(Primary_expressionContext.class,0);
+		public Postfix_expressionContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
 		}
+		@Override public int getRuleIndex() { return RULE_postfix_expression; }
+	 
+		public Postfix_expressionContext() { }
+		public void copyFrom(Postfix_expressionContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class Struct_field_accessContext extends Postfix_expressionContext {
 		public Postfix_expressionContext postfix_expression() {
 			return getRuleContext(Postfix_expressionContext.class,0);
 		}
 		public TerminalNode DOT() { return getToken(CParser.DOT, 0); }
 		public TerminalNode IDENTIFIER() { return getToken(CParser.IDENTIFIER, 0); }
+		public Struct_field_accessContext(Postfix_expressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitStruct_field_access(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class Function_callContext extends Postfix_expressionContext {
+		public Postfix_expressionContext postfix_expression() {
+			return getRuleContext(Postfix_expressionContext.class,0);
+		}
 		public TerminalNode L_PAREN() { return getToken(CParser.L_PAREN, 0); }
 		public TerminalNode R_PAREN() { return getToken(CParser.R_PAREN, 0); }
 		public Argument_expression_listContext argument_expression_list() {
 			return getRuleContext(Argument_expression_listContext.class,0);
 		}
-		public TerminalNode INCREMENT() { return getToken(CParser.INCREMENT, 0); }
-		public TerminalNode DECREMENT() { return getToken(CParser.DECREMENT, 0); }
-		public Postfix_expressionContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_postfix_expression; }
+		public Function_callContext(Postfix_expressionContext ctx) { copyFrom(ctx); }
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitPostfix_expression(this);
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitFunction_call(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class DecrementContext extends Postfix_expressionContext {
+		public Postfix_expressionContext postfix_expression() {
+			return getRuleContext(Postfix_expressionContext.class,0);
+		}
+		public TerminalNode DECREMENT() { return getToken(CParser.DECREMENT, 0); }
+		public DecrementContext(Postfix_expressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitDecrement(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class IncrementContext extends Postfix_expressionContext {
+		public Postfix_expressionContext postfix_expression() {
+			return getRuleContext(Postfix_expressionContext.class,0);
+		}
+		public TerminalNode INCREMENT() { return getToken(CParser.INCREMENT, 0); }
+		public IncrementContext(Postfix_expressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitIncrement(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PrimaryContext extends Postfix_expressionContext {
+		public Primary_expressionContext primary_expression() {
+			return getRuleContext(Primary_expressionContext.class,0);
+		}
+		public PrimaryContext(Postfix_expressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitPrimary(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -464,6 +518,10 @@ public class CParser extends Parser {
 			enterOuterAlt(_localctx, 1);
 			{
 			{
+			_localctx = new PrimaryContext(_localctx);
+			_ctx = _localctx;
+			_prevctx = _localctx;
+
 			setState(100);
 			primary_expression();
 			}
@@ -481,7 +539,7 @@ public class CParser extends Parser {
 					switch ( getInterpreter().adaptivePredict(_input,4,_ctx) ) {
 					case 1:
 						{
-						_localctx = new Postfix_expressionContext(_parentctx, _parentState);
+						_localctx = new Struct_field_accessContext(new Postfix_expressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_postfix_expression);
 						setState(102);
 						if (!(precpred(_ctx, 4))) throw new FailedPredicateException(this, "precpred(_ctx, 4)");
@@ -493,7 +551,7 @@ public class CParser extends Parser {
 						break;
 					case 2:
 						{
-						_localctx = new Postfix_expressionContext(_parentctx, _parentState);
+						_localctx = new Function_callContext(new Postfix_expressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_postfix_expression);
 						setState(105);
 						if (!(precpred(_ctx, 3))) throw new FailedPredicateException(this, "precpred(_ctx, 3)");
@@ -515,7 +573,7 @@ public class CParser extends Parser {
 						break;
 					case 3:
 						{
-						_localctx = new Postfix_expressionContext(_parentctx, _parentState);
+						_localctx = new IncrementContext(new Postfix_expressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_postfix_expression);
 						setState(111);
 						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
@@ -525,7 +583,7 @@ public class CParser extends Parser {
 						break;
 					case 4:
 						{
-						_localctx = new Postfix_expressionContext(_parentctx, _parentState);
+						_localctx = new DecrementContext(new Postfix_expressionContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_postfix_expression);
 						setState(113);
 						if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");

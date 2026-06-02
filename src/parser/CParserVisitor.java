@@ -43,11 +43,40 @@ public interface CParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitPrimary_expression(CParser.Primary_expressionContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CParser#postfix_expression}.
+	 * Visit a parse tree produced by the {@code struct_field_access}
+	 * labeled alternative in {@link CParser#postfix_expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitPostfix_expression(CParser.Postfix_expressionContext ctx);
+	T visitStruct_field_access(CParser.Struct_field_accessContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code function_call}
+	 * labeled alternative in {@link CParser#postfix_expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFunction_call(CParser.Function_callContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code decrement}
+	 * labeled alternative in {@link CParser#postfix_expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDecrement(CParser.DecrementContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code increment}
+	 * labeled alternative in {@link CParser#postfix_expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitIncrement(CParser.IncrementContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code primary}
+	 * labeled alternative in {@link CParser#postfix_expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimary(CParser.PrimaryContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CParser#argument_expression_list}.
 	 * @param ctx the parse tree

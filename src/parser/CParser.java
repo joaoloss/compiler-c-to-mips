@@ -885,7 +885,26 @@ public class CParser extends Parser {
 		}
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class Multiplicacao_divisaoContext extends Multiplicative_expressionContext {
+	public static class ModContext extends Multiplicative_expressionContext {
+		public List<Cast_expressionContext> cast_expression() {
+			return getRuleContexts(Cast_expressionContext.class);
+		}
+		public Cast_expressionContext cast_expression(int i) {
+			return getRuleContext(Cast_expressionContext.class,i);
+		}
+		public List<TerminalNode> MOD() { return getTokens(CParser.MOD); }
+		public TerminalNode MOD(int i) {
+			return getToken(CParser.MOD, i);
+		}
+		public ModContext(Multiplicative_expressionContext ctx) { copyFrom(ctx); }
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitMod(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class Mul_divContext extends Multiplicative_expressionContext {
 		public List<Cast_expressionContext> cast_expression() {
 			return getRuleContexts(Cast_expressionContext.class);
 		}
@@ -900,29 +919,10 @@ public class CParser extends Parser {
 		public TerminalNode DIV(int i) {
 			return getToken(CParser.DIV, i);
 		}
-		public Multiplicacao_divisaoContext(Multiplicative_expressionContext ctx) { copyFrom(ctx); }
+		public Mul_divContext(Multiplicative_expressionContext ctx) { copyFrom(ctx); }
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitMultiplicacao_divisao(this);
-			else return visitor.visitChildren(this);
-		}
-	}
-	@SuppressWarnings("CheckReturnValue")
-	public static class ModuloContext extends Multiplicative_expressionContext {
-		public List<Cast_expressionContext> cast_expression() {
-			return getRuleContexts(Cast_expressionContext.class);
-		}
-		public Cast_expressionContext cast_expression(int i) {
-			return getRuleContext(Cast_expressionContext.class,i);
-		}
-		public List<TerminalNode> MOD() { return getTokens(CParser.MOD); }
-		public TerminalNode MOD(int i) {
-			return getToken(CParser.MOD, i);
-		}
-		public ModuloContext(Multiplicative_expressionContext ctx) { copyFrom(ctx); }
-		@Override
-		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitModulo(this);
+			if ( visitor instanceof CParserVisitor ) return ((CParserVisitor<? extends T>)visitor).visitMul_div(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -936,7 +936,7 @@ public class CParser extends Parser {
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,11,_ctx) ) {
 			case 1:
-				_localctx = new Multiplicacao_divisaoContext(_localctx);
+				_localctx = new Mul_divContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
 				setState(148);
@@ -968,7 +968,7 @@ public class CParser extends Parser {
 				}
 				break;
 			case 2:
-				_localctx = new ModuloContext(_localctx);
+				_localctx = new ModContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
 				setState(156);

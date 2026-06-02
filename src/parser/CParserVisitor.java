@@ -102,19 +102,19 @@ public interface CParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitCast_expression(CParser.Cast_expressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code multiplicacao_divisao}
+	 * Visit a parse tree produced by the {@code mul_div}
 	 * labeled alternative in {@link CParser#multiplicative_expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitMultiplicacao_divisao(CParser.Multiplicacao_divisaoContext ctx);
+	T visitMul_div(CParser.Mul_divContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code modulo}
+	 * Visit a parse tree produced by the {@code mod}
 	 * labeled alternative in {@link CParser#multiplicative_expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitModulo(CParser.ModuloContext ctx);
+	T visitMod(CParser.ModContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CParser#additive_expression}.
 	 * @param ctx the parse tree

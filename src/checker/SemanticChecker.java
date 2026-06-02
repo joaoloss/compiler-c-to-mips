@@ -738,7 +738,7 @@ public class SemanticChecker extends CParserBaseVisitor<SemanticChecker.TypeInfo
 
     // Processa multiplicative_expression quando a alternativa é * ou /.
     @Override
-    public TypeInfo visitMultiplicacao_divisao(CParser.Multiplicacao_divisaoContext ctx) {
+    public TypeInfo visitMul_div(CParser.Mul_divContext ctx) {
         TypeInfo result = visit(ctx.cast_expression(0));
         List<Token> ops = operatorTokens(ctx);
         for (int i = 1; i < ctx.cast_expression().size(); i++) {
@@ -751,7 +751,7 @@ public class SemanticChecker extends CParserBaseVisitor<SemanticChecker.TypeInfo
 
     // Processa multiplicative_expression quando a alternativa é %.
     @Override
-    public TypeInfo visitModulo(CParser.ModuloContext ctx) {
+    public TypeInfo visitMod(CParser.ModContext ctx) {
         TypeInfo result = visit(ctx.cast_expression(0));
         List<Token> ops = operatorTokens(ctx);
         for (int i = 1; i < ctx.cast_expression().size(); i++) {

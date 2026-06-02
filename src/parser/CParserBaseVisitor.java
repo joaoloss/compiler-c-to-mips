@@ -118,14 +118,14 @@ public class CParserBaseVisitor<T> extends AbstractParseTreeVisitor<T> implement
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitMultiplicacao_divisao(CParser.Multiplicacao_divisaoContext ctx) { return visitChildren(ctx); }
+	@Override public T visitMul_div(CParser.Mul_divContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitModulo(CParser.ModuloContext ctx) { return visitChildren(ctx); }
+	@Override public T visitMod(CParser.ModContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *

@@ -33,7 +33,21 @@ make
 make run
 ```
 
-4. Para limpar artefatos gerados:
+4. Gerar a AST em DOT e PNG:
+
+```bash
+make dot FILE=in/valido/010.c
+```
+
+Também é possível escolher os nomes dos arquivos:
+
+```bash
+make dot FILE=in/valido/010.c OUT=ast.dot PNG=ast.png
+```
+
+Obs.: a geração do PNG exige o GraphViz instalado, pois usa o comando `dot`.
+
+5. Para limpar artefatos gerados:
 
 ```bash
 make clean
@@ -52,7 +66,7 @@ O `SemanticChecker` implementa um recorte simplificado da tipagem de C usando ap
 
 ### Fluxo do verificador de tipos
 
-O `SemanticChecker` é um visitor da parse tree gerada pelo ANTLR. Cada método `visit...` decide se apenas percorre os filhos, registra símbolos, ou calcula o tipo de uma expressão. O tipo retornado pelas expressões é um `TypeInfo`, que encapsula o `CType` básico e, no caso de structs, também o nome da struct. Isso é necessário para diferenciar `struct Point` de outra struct e para resolver campos como `p.x`.
+O `SemanticChecker` é um visitor da parse tree gerada pelo ANTLR. Cada método `visit...` decide se apenas percorre os filhos, registra símbolos, ou constrói um nó da AST. O retorno dos visitors agora é um `ASTNode`; em expressões, o tipo fica dentro do próprio `ExpressionNode` como `TypeInfo`, que encapsula o `CType` básico e, no caso de structs, também o nome da struct. Isso é necessário para diferenciar `struct Point` de outra struct e para resolver campos como `p.x`.
 
 O fluxo geral é:
 
@@ -67,11 +81,11 @@ O fluxo geral é:
    - `visitSelection_statement` e `visitIteration_statement` verificam se a condição é escalar aritmética.
    - `visitJump_statement` valida `break`/`continue` dentro de laços e compara `return` com o tipo de retorno atual.
 7. Expressões são avaliadas de baixo para cima:
-   - literais e identificadores retornam seus tipos em `visitPrimary_expression`;
+   - literais e identificadores retornam nós tipados em `visitPrimary_expression`;
    - chamadas, acesso a campo e `++/--` são tratados em `visitPostfix_expression`;
    - unários e casts são tratados em `visitUnary_expression` e `visitCast_expression`;
-   - operadores binários combinam o tipo dos filhos usando `arithmeticResult`, `moduloResult` ou validações específicas;
-   - atribuições são tratadas em `visitAssignment_expression`, que valida se o lado esquerdo é atribuível e se o lado direito é compatível.
+   - operadores binários combinam o tipo dos nós filhos usando `arithmeticResult`, `moduloResult` ou validações específicas;
+   - atribuições são tratadas em `visitAssignment_expression`, que valida se o lado esquerdo é atribuível, se o lado direito é compatível e cria o `AssignmentNode`.
 
 As funções auxiliares centralizam as decisões de tipagem:
 
@@ -81,7 +95,27 @@ As funções auxiliares centralizam as decisões de tipagem:
 - `checkScalarCondition` valida condições de `if`, `while`, `!` e ternário.
 - `typeError` padroniza mensagens com `LHS` e `RHS`, isto é, lado esquerdo e lado direito do operador.
 
-Em resumo, o checker registra nomes descendo pela árvore, mas infere tipos voltando das expressões filhas para as expressões pai. Quando uma expressão pai combina dois tipos incompatíveis, ou quando um statement usa um tipo inválido no seu contexto, o checker interrompe a execução com `SEMANTIC ERROR`.
+Em resumo, o checker registra nomes descendo pela árvore, mas constrói nós tipados voltando das expressões filhas para as expressões pai. Quando uma expressão pai combina dois tipos incompatíveis, ou quando um statement usa um tipo inválido no seu contexto, o checker interrompe a execução com `SEMANTIC ERROR`.
+
+## Construção da AST
+
+A nova etapa adiciona uma AST própria no pacote `ast`. Diferente da parse tree do ANTLR, que representa todas as regras gramaticais reconhecidas, a AST guarda somente a estrutura útil para as próximas fases do compilador: declarações, funções, blocos, statements e expressões já tipadas.
+
+O `SemanticChecker` agora retorna `ASTNode`. Isso significa que a análise semântica e a construção da AST acontecem juntas: se um programa passa pelas verificações, a árvore resultante já contém os nós tipados. O tipo antes propagado diretamente no retorno dos visitors agora fica dentro de cada `ExpressionNode`, usando `TypeInfo`.
+
+Conversões implícitas aceitas pela tipagem são materializadas com `ImplicitCastNode`. Por exemplo, em `float x = 1 + 2.5;`, o inteiro `1` aparece convertido para `float` antes da soma. Casts escritos no código, como `(double)x`, usam `CastNode`.
+
+Por padrão, a execução continua imprimindo apenas as tabelas semânticas. A flag `--ast` imprime a AST em formato DOT no `stderr`, preservando o `stdout` antigo:
+
+```bash
+java -cp bin:.:tools/antlr-4.13.2-complete.jar App in/valido/010.c --ast 2> ast.dot
+```
+
+Ou pelo `makefile`, já gerando DOT e PNG:
+
+```bash
+make dot FILE=in/valido/010.c OUT=ast.dot PNG=ast.png
+```
 
 Exemplos válidos:
 

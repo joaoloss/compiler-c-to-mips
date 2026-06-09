@@ -3,7 +3,7 @@ JAVAC=javac
 # Comando da JVM
 JAVA=java
 # Caminho para o arquivo JAR do ANTLR
-ANTLR_PATH=/Users/joaoloss/Documents/UFES/compiler-c-to-mips/tools/antlr-4.13.2-complete.jar
+ANTLR_PATH=/Users/Arthur/Documents/UFES/26-1/Compiladores/Trabalho-Compiladores/tools/antlr-4.13.2-complete.jar
 # Opção de configuração do CLASSPATH para o ambiente Java
 CLASS_PATH_OPTION=-cp bin:.:$(ANTLR_PATH)
 # Configuração do comando de compilação do ANTLR
@@ -24,6 +24,10 @@ GEN_PATH=src/parser
 IN_DIR=../../in
 # Diretório de saída para os arquivos de teste processados contendo os tokens identificados para cada arquivo de teste
 OUT_DIR=../../out
+AST_OUT=ast.dot
+DOT_OUT=$(or $(OUT),$(AST_OUT))
+
+.PHONY: all antlr javac run runone dot clean
 
 # Executa o ANTLR e o compilador Java
 all: antlr javac
@@ -32,7 +36,7 @@ antlr:
 	$(ANTLR4) -no-listener -visitor -o $(GEN_PATH) $(LEXER_NAME) $(PARSER_NAME)
 # Executa o javac para compilar os arquivos gerados
 javac:
-	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/App.java src/checker/*.java src/typing/*.java $(GEN_PATH)/*.java
+	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/App.java src/ast/*.java src/checker/*.java src/typing/*.java $(GEN_PATH)/CLexer.java $(GEN_PATH)/CParser.java $(GEN_PATH)/CParserBaseVisitor.java $(GEN_PATH)/CParserVisitor.java
 run: clean all
 	rm -rf out
 	for DIR in valido lexico sintatico semantico; do \
@@ -47,6 +51,14 @@ run: clean all
 runone:
 	cd $(GEN_PATH) && \
 	$(GRUN) parser.$(GRAMMAR_NAME) $(INITIAL_RULE) -gui $(FILE)
+# Gera a AST em DOT para um arquivo de entrada.
+dot: all
+	@if [ -z "$(FILE)" ]; then \
+		echo "Uso: make dot FILE=in/valido/010.c [OUT=ast.dot]"; \
+		exit 1; \
+	fi
+	$(JAVA) $(CLASS_PATH_OPTION) App $(FILE) --ast > /dev/null 2> $(DOT_OUT)
+	@echo "DOT gerado em $(DOT_OUT)"
 # Remove os arquivos gerados pelo ANTLR
 clean:
 	@rm -rf $(GEN_PATH)

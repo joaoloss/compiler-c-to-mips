@@ -11,6 +11,10 @@ public class FloatLiteralNode extends ExpressionNode {
         this.value = value;
     }
 
+    public String getValue() {
+        return value;
+    }
+
     @Override
     protected String expressionLabel() {
         return value;

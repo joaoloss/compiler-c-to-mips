@@ -15,7 +15,7 @@ arquivo .c
   -> parse tree do ANTLR
   -> SemanticChecker
   -> AST tipada
-  -> DOT
+  -> DOT ou Interpreter
 ```
 
 Cada fase tem uma responsabilidade:
@@ -25,8 +25,9 @@ Cada fase tem uma responsabilidade:
 - `src/checker/SemanticChecker.java`: percorre a parse tree, valida regras semânticas e constrói a AST.
 - `src/typing`: modela os tipos semânticos usados pelo checker e pelos nós da AST.
 - `src/ast`: define os nós da AST e o exportador para DOT.
-- `src/App.java`: integra lexer, parser, checker e impressão opcional da AST.
-- `makefile`: automatiza geração ANTLR, compilação Java, execução dos testes e geração de arquivos DOT.
+- `src/code`: implementa a Entrega 06 com interpretador, pilha de temporários e memória.
+- `src/App.java`: integra lexer, parser, checker, impressão opcional da AST e execução.
+- `makefile`: automatiza geração ANTLR, compilação Java, execução dos testes, DOT e interpretador.
 
 ## Estrutura Do Repositório
 
@@ -41,9 +42,11 @@ Cada fase tem uma responsabilidade:
 │   ├── App.java             # ponto de entrada
 │   ├── ast/                 # nós da AST e AstDotPrinter
 │   ├── checker/             # SemanticChecker
+│   ├── code/                # interpretador da Entrega 06
 │   ├── parser/              # código gerado pelo ANTLR
 │   └── typing/              # CType e TypeInfo
 ├── in/
+│   ├── exec/                # testes do interpretador
 │   ├── valido/              # programas aceitos
 │   ├── lexico/              # casos de erro léxico
 │   ├── sintatico/           # casos de erro sintático
@@ -96,6 +99,18 @@ Gerar DOT para um arquivo específico:
 make dot FILE=in/valido/010.c OUT=ast.dot
 ```
 
+Executar a AST de um arquivo específico:
+
+```bash
+make exec FILE=in/valido/001.c
+```
+
+Rodar os testes específicos do interpretador:
+
+```bash
+make test-exec
+```
+
 Limpar artefatos gerados:
 
 ```bash
@@ -119,6 +134,18 @@ java -cp bin:.:tools/antlr-4.13.2-complete.jar App in/valido/001.c --ast 2> ast.
 ```
 
 A AST é escrita no `stderr`. Isso preserva o comportamento antigo do `stdout`, usado para as tabelas.
+
+Para executar o programa com o interpretador:
+
+```bash
+java -cp bin:.:tools/antlr-4.13.2-complete.jar App in/valido/001.c --run
+```
+
+Também é possível combinar DOT e execução:
+
+```bash
+java -cp bin:.:tools/antlr-4.13.2-complete.jar App in/valido/001.c --ast --run 2> ast.dot
+```
 
 ## Análise Léxica
 
@@ -848,6 +875,27 @@ pode aparecer no DOT como:
 
 O primeiro filho `(int) add` não é argumento. Ele é o `callee`, isto é, a função que está sendo chamada. Os argumentos reais são `1` e `2`.
 
+## Interpretação / Entrega 06
+
+A Entrega 06 adiciona um interpretador para a AST tipada. Ele é a primeira versão de back-end do projeto: depois do front-end validar o programa, a AST é executada diretamente.
+
+A implementação segue o roteiro do laboratório:
+
+- `Interpreter`: percorre a AST em profundidade e executa cada nó.
+- `DataStack`: guarda valores temporários durante a avaliação de expressões.
+- `Memory`: mantém área global e frames locais para variáveis e parâmetros.
+- `Value`: representa valores de execução com tipo, incluindo structs simples.
+
+O interpretador executa a função `main`, cria frames para chamadas de função, passa parâmetros por valor, avalia expressões com a pilha e usa sinais internos para `return`, `break` e `continue`.
+
+O suporte externo é propositalmente mínimo. Chamadas diretas a `printf` são tratadas como built-in para os exemplos do projeto, com strings, escapes simples e formatos básicos como `%d`, `%f`, `%c` e `%s`. Não há implementação de `scanf` nem biblioteca C completa.
+
+Os testes próprios dessa etapa ficam em `in/exec` e podem ser executados com:
+
+```bash
+make test-exec
+```
+
 ## DOT
 
 `AstDotPrinter` percorre a AST e gera um grafo DOT:
@@ -927,11 +975,12 @@ O projeto implementa um subconjunto de C. Algumas decisões foram simplificadas:
 - Não há arrays, ponteiros ou chamadas indiretas reais.
 - Não há geração de código MIPS nesta etapa.
 - `printf` e outras funções não declaradas são assumidas como retorno `int`.
+- Na execução, apenas `printf` tem comportamento built-in.
 - Literais inteiros sempre viram `int`, mesmo quando escritos em hexadecimal ou octal.
 - Literais float sempre viram `float`; não há sufixos nem distinção completa de `double` literal.
 - Conversões implícitas aritméticas aceitam narrowing.
 - Strings são permitidas apenas como argumentos de função.
-- A regra atual de multiplicação/divisão/módulo pode precisar de ajuste para misturar `%` com `*` e `/` em uma mesma expressão.
+- O interpretador é acadêmico e não implementa heap real, ponteiros, arrays, `scanf` ou biblioteca padrão completa.
 
 Essas simplificações são aceitáveis para o objetivo atual: construir um pipeline completo até uma AST tipada e visualizável.
 
@@ -951,5 +1000,6 @@ As principais mudanças feitas até esta etapa foram:
 10. Adição da flag `--ast` no `App`.
 11. Atualização do `makefile` para gerar DOT individual ou todos os DOTs dos exemplos válidos.
 12. Ajuste do `clean` para remover também `bin` e `out`, evitando problemas com artefatos antigos.
+13. Implementação da Entrega 06 com interpretador, pilha de temporários, memória e flag `--run`.
 
-O resultado é um compilador que já reconhece um subconjunto relevante de C, valida regras semânticas e produz uma representação intermediária útil para as próximas fases.
+O resultado é um compilador que já reconhece um subconjunto relevante de C, valida regras semânticas, produz uma representação intermediária útil e executa essa AST em um interpretador simples.

@@ -19,6 +19,18 @@ public class FunctionCallNode extends ExpressionNode {
         this.arguments = new ArrayList<>(arguments);
     }
 
+    public String getFunctionName() {
+        return functionName;
+    }
+
+    public ExpressionNode getCallee() {
+        return callee;
+    }
+
+    public List<ExpressionNode> getArguments() {
+        return new ArrayList<>(arguments);
+    }
+
     @Override
     protected String expressionLabel() {
         return "Call " + (functionName == null ? "<expr>" : functionName);

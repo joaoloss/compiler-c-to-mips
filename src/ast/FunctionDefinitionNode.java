@@ -28,6 +28,14 @@ public class FunctionDefinitionNode extends DeclarationNode {
         return returnType;
     }
 
+    public List<ParameterNode> getParameters() {
+        return new java.util.ArrayList<>(parameters);
+    }
+
+    public BlockNode getBody() {
+        return body;
+    }
+
     @Override
     public String label() {
         return "Function " + name + " -> " + returnType;

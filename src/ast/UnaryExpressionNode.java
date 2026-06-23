@@ -13,6 +13,10 @@ public abstract class UnaryExpressionNode extends ExpressionNode {
         this.expression = expression;
     }
 
+    public ExpressionNode getExpression() {
+        return expression;
+    }
+
     protected abstract String operatorLabel();
 
     @Override

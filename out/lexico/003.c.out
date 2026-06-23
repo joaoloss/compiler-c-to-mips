@@ -2,5 +2,6 @@ line 3:15 mismatched input ''' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CO
 line 3:18 extraneous input ''' expecting ';'
 line 4:11 no viable alternative at input 'printf("'
 line 4:16 missing ';' at 'escape'
-line 4:22 mismatched input '\' expecting {'(', '.', '++', '--', '*', '+', '-', '/', '<', '>', '<=', '>=', '==', '!=', '&&', '||', ';', ','}
+line 4:22 mismatched input '\' expecting {'(', '.', '++', '--', '*', '+', '-', '/', '%', '<', '>', '<=', '>=', '==', '!=', '&&', '||', ';', ','}
+line 4:24 extraneous input ')' expecting ';'
 Syntax errors found. Aborting.

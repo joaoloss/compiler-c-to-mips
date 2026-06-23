@@ -15,6 +15,14 @@ public abstract class BinaryOpNode extends ExpressionNode {
         this.right = right;
     }
 
+    public ExpressionNode getLeft() {
+        return left;
+    }
+
+    public ExpressionNode getRight() {
+        return right;
+    }
+
     protected abstract String operatorLabel();
 
     @Override

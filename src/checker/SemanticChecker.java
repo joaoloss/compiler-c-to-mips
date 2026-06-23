@@ -812,32 +812,25 @@ public class SemanticChecker extends CParserBaseVisitor<ASTNode> {
         return new CastNode(ctx.getStart().getLine(), targetType, source);
     }
 
-    // Processa multiplicative_expression quando a alternativa é * ou /.
+    // Processa multiplicative_expression no nível comum de *, / e %.
     @Override
-    public ASTNode visitMul_div(CParser.Mul_divContext ctx) {
+    public ASTNode visitMultiplicative_expression(CParser.Multiplicative_expressionContext ctx) {
         ExpressionNode result = asExpression(visit(ctx.cast_expression(0)));
         List<Token> ops = operatorTokens(ctx);
         for (int i = 1; i < ctx.cast_expression().size(); i++) {
             Token op = ops.get(i - 1);
             ExpressionNode right = asExpression(visit(ctx.cast_expression(i)));
-            TypeInfo resultType = arithmeticResult(op.getLine(), op.getText(), result.getType(), right.getType());
-            ExpressionNode leftCast = implicitCastIfNeeded(resultType, result);
-            ExpressionNode rightCast = implicitCastIfNeeded(resultType, right);
+            TypeInfo resultType;
+            ExpressionNode leftCast = result;
+            ExpressionNode rightCast = right;
+            if (op.getType() == CParser.MOD) {
+                resultType = moduloResult(op.getLine(), result.getType(), right.getType());
+            } else {
+                resultType = arithmeticResult(op.getLine(), op.getText(), result.getType(), right.getType());
+                leftCast = implicitCastIfNeeded(resultType, result);
+                rightCast = implicitCastIfNeeded(resultType, right);
+            }
             result = binaryNode(op, resultType, leftCast, rightCast);
-        }
-        return result;
-    }
-
-    // Processa multiplicative_expression quando a alternativa é %.
-    @Override
-    public ASTNode visitMod(CParser.ModContext ctx) {
-        ExpressionNode result = asExpression(visit(ctx.cast_expression(0)));
-        List<Token> ops = operatorTokens(ctx);
-        for (int i = 1; i < ctx.cast_expression().size(); i++) {
-            Token op = ops.get(i - 1);
-            ExpressionNode right = asExpression(visit(ctx.cast_expression(i)));
-            TypeInfo resultType = moduloResult(op.getLine(), result.getType(), right.getType());
-            result = binaryNode(op, resultType, result, right);
         }
         return result;
     }

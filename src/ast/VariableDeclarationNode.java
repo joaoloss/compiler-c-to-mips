@@ -17,6 +17,14 @@ public class VariableDeclarationNode extends DeclarationNode {
         this.initializer = initializer;
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public TypeInfo getType() {
+        return type;
+    }
+
     public ExpressionNode getInitializer() {
         return initializer;
     }

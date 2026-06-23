@@ -84,8 +84,7 @@ cast_expression:
 // Expressão com *, / ou %
 // ex: a * b % c  x / y   n % 2
 multiplicative_expression:
-  cast_expression ((MULTIPLY | DIV ) cast_expression)* # mul_div
-  | cast_expression ((MOD) cast_expression)*          # mod
+  cast_expression ((MULTIPLY | DIV | MOD) cast_expression)*
   ;
 
 // Expressão com + ou -

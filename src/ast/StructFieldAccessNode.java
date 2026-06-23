@@ -15,6 +15,14 @@ public class StructFieldAccessNode extends ExpressionNode {
         this.fieldName = fieldName;
     }
 
+    public ExpressionNode getBase() {
+        return base;
+    }
+
+    public String getFieldName() {
+        return fieldName;
+    }
+
     @Override
     protected String expressionLabel() {
         return "." + fieldName;

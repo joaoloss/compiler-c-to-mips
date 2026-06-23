@@ -27,8 +27,10 @@ OUT_DIR=../../out
 AST_OUT=ast.dot
 DOT_OUT=$(or $(OUT),$(AST_OUT))
 DOT_DIR=out/dot/valido
+EXEC_OUT_DIR=out/exec
+EXEC_EXPECTED_DIR=out_expected/exec
 
-.PHONY: all antlr javac run runone dot clean
+.PHONY: all antlr javac run runone dot exec test-exec clean
 
 # Executa o ANTLR e o compilador Java
 all: antlr javac
@@ -38,7 +40,10 @@ antlr:
 # Executa o javac para compilar os arquivos gerados
 javac:
 	@mkdir -p bin
-	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/App.java src/ast/*.java src/checker/*.java src/typing/*.java $(GEN_PATH)/CLexer.java $(GEN_PATH)/CParser.java $(GEN_PATH)/CParserBaseVisitor.java $(GEN_PATH)/CParserVisitor.java
+	$(JAVAC) -d bin $(CLASS_PATH_OPTION) $(GEN_PATH)/CLexer.java $(GEN_PATH)/CParser.java $(GEN_PATH)/CParserBaseVisitor.java $(GEN_PATH)/CParserVisitor.java
+	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/typing/*.java src/ast/*.java
+	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/code/*.java
+	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/checker/*.java src/App.java
 run: clean all
 	rm -rf out
 	for DIR in valido lexico sintatico semantico; do \
@@ -69,6 +74,35 @@ dot: all
 			$(JAVA) $(CLASS_PATH_OPTION) App "$$FILE" --ast > /dev/null 2> "$$DOT_FILE"; \
 		done; \
 	fi
+# Executa a AST de um arquivo de entrada.
+exec: all
+	@if [ -z "$(FILE)" ]; then \
+		echo "Uso: make exec FILE=in/valido/001.c"; \
+		exit 1; \
+	fi
+	$(JAVA) $(CLASS_PATH_OPTION) App $(FILE) --run
+# Executa os testes especificos da Entrega 06.
+test-exec: all
+	@rm -rf $(EXEC_OUT_DIR)
+	@mkdir -p $(EXEC_OUT_DIR)
+	@STATUS=0; \
+	for FILE in in/exec/*.c; do \
+		[ -f "$$FILE" ] || continue; \
+		BASENAME=$$(basename "$$FILE" .c); \
+		OUT_FILE="$(EXEC_OUT_DIR)/$$BASENAME.out"; \
+		EXPECTED_FILE="$(EXEC_EXPECTED_DIR)/$$BASENAME.out"; \
+		echo "Executing $$BASENAME"; \
+		$(JAVA) $(CLASS_PATH_OPTION) App "$$FILE" --run > "$$OUT_FILE" 2>&1; \
+		if [ -f "$$EXPECTED_FILE" ]; then \
+			if ! diff -u "$$EXPECTED_FILE" "$$OUT_FILE"; then \
+				STATUS=1; \
+			fi; \
+		else \
+			echo "Expected output missing: $$EXPECTED_FILE"; \
+			STATUS=1; \
+		fi; \
+	done; \
+	exit $$STATUS
 # Remove os arquivos gerados pelo ANTLR
 clean:
 	@rm -rf $(GEN_PATH) bin out

@@ -18,6 +18,18 @@ public class TernaryNode extends ExpressionNode {
         this.falseExpression = falseExpression;
     }
 
+    public ExpressionNode getCondition() {
+        return condition;
+    }
+
+    public ExpressionNode getTrueExpression() {
+        return trueExpression;
+    }
+
+    public ExpressionNode getFalseExpression() {
+        return falseExpression;
+    }
+
     @Override
     protected String expressionLabel() {
         return "?:";

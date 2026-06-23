@@ -13,6 +13,14 @@ public class StructDeclarationNode extends DeclarationNode {
         this.fields = new java.util.ArrayList<>(fields);
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public List<StructFieldNode> getFields() {
+        return new java.util.ArrayList<>(fields);
+    }
+
     @Override
     public String label() {
         return "Struct " + name;

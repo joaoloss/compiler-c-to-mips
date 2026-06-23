@@ -18,6 +18,14 @@ public class FunctionPrototypeNode extends DeclarationNode {
         this.parameters = new java.util.ArrayList<>(parameters);
     }
 
+    public String getName() {
+        return name;
+    }
+
+    public TypeInfo getReturnType() {
+        return returnType;
+    }
+
     public List<ParameterNode> getParameters() {
         return new java.util.ArrayList<>(parameters);
     }

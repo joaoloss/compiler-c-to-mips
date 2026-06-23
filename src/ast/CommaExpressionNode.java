@@ -14,6 +14,10 @@ public class CommaExpressionNode extends ExpressionNode {
         this.expressions = new ArrayList<>(expressions);
     }
 
+    public List<ExpressionNode> getExpressions() {
+        return new ArrayList<>(expressions);
+    }
+
     @Override
     protected String expressionLabel() {
         return ",";

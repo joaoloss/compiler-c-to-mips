@@ -17,6 +17,18 @@ public class AssignmentNode extends ExpressionNode {
         this.right = right;
     }
 
+    public String getOperator() {
+        return operator;
+    }
+
+    public ExpressionNode getLeft() {
+        return left;
+    }
+
+    public ExpressionNode getRight() {
+        return right;
+    }
+
     @Override
     protected String expressionLabel() {
         return operator;

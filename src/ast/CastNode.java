@@ -13,6 +13,10 @@ public class CastNode extends ExpressionNode {
         this.expression = expression;
     }
 
+    public ExpressionNode getExpression() {
+        return expression;
+    }
+
     @Override
     protected String expressionLabel() {
         return "Cast";

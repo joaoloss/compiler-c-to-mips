@@ -11,6 +11,10 @@ public class ExpressionStatementNode extends StatementNode {
         this.expression = expression;
     }
 
+    public ExpressionNode getExpression() {
+        return expression;
+    }
+
     @Override
     public String label() {
         return "ExpressionStatement";

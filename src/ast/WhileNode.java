@@ -13,6 +13,14 @@ public class WhileNode extends StatementNode {
         this.body = body;
     }
 
+    public ExpressionNode getCondition() {
+        return condition;
+    }
+
+    public StatementNode getBody() {
+        return body;
+    }
+
     @Override
     public String label() {
         return "While";

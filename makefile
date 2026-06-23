@@ -26,6 +26,7 @@ IN_DIR=../../in
 OUT_DIR=../../out
 AST_OUT=ast.dot
 DOT_OUT=$(or $(OUT),$(AST_OUT))
+DOT_DIR=out/dot/valido
 
 .PHONY: all antlr javac run runone dot clean
 
@@ -36,6 +37,7 @@ antlr:
 	$(ANTLR4) -no-listener -visitor -o $(GEN_PATH) $(LEXER_NAME) $(PARSER_NAME)
 # Executa o javac para compilar os arquivos gerados
 javac:
+	@mkdir -p bin
 	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/App.java src/ast/*.java src/checker/*.java src/typing/*.java $(GEN_PATH)/CLexer.java $(GEN_PATH)/CParser.java $(GEN_PATH)/CParserBaseVisitor.java $(GEN_PATH)/CParserVisitor.java
 run: clean all
 	rm -rf out
@@ -51,14 +53,22 @@ run: clean all
 runone:
 	cd $(GEN_PATH) && \
 	$(GRUN) parser.$(GRAMMAR_NAME) $(INITIAL_RULE) -gui $(FILE)
-# Gera a AST em DOT para um arquivo de entrada.
+# Gera a AST em DOT para um arquivo ou para todos os validos.
 dot: all
-	@if [ -z "$(FILE)" ]; then \
-		echo "Uso: make dot FILE=in/valido/010.c [OUT=ast.dot]"; \
-		exit 1; \
+	@if [ -n "$(FILE)" ]; then \
+		$(JAVA) $(CLASS_PATH_OPTION) App $(FILE) --ast > /dev/null 2> $(DOT_OUT); \
+		echo "DOT gerado em $(DOT_OUT)"; \
+	else \
+		rm -rf $(DOT_DIR); \
+		mkdir -p $(DOT_DIR); \
+		for FILE in in/valido/*.c; do \
+			[ -f "$$FILE" ] || continue; \
+			BASENAME=$$(basename "$$FILE" .c); \
+			DOT_FILE="$(DOT_DIR)/$$BASENAME.dot"; \
+			echo "Gerando $$DOT_FILE"; \
+			$(JAVA) $(CLASS_PATH_OPTION) App "$$FILE" --ast > /dev/null 2> "$$DOT_FILE"; \
+		done; \
 	fi
-	$(JAVA) $(CLASS_PATH_OPTION) App $(FILE) --ast > /dev/null 2> $(DOT_OUT)
-	@echo "DOT gerado em $(DOT_OUT)"
 # Remove os arquivos gerados pelo ANTLR
 clean:
-	@rm -rf $(GEN_PATH)
+	@rm -rf $(GEN_PATH) bin out

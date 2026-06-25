@@ -10,7 +10,7 @@ import ast.*;
 import typing.CType;
 import typing.TypeInfo;
 
-// Interpretador da AST tipada, seguindo o modelo de pilha + memoria da Entrega 06.
+// Interpretador da AST tipada, seguindo o modelo de pilha + memoria
 public class Interpreter {
     private final DataStack stack = new DataStack();
     private final Memory memory = new Memory();
@@ -18,13 +18,17 @@ public class Interpreter {
     private final Map<String, List<StructFieldNode>> structs = new LinkedHashMap<>();
 
     public int execute(ProgramNode program) {
+        // Primeira passada runtime: separar definições que podem ser usadas depois.
+        // Funções precisam ser conhecidas antes da chamada de main.
         collectDeclarations(program.getExternalDeclarations());
+        // Segunda passada runtime: alocar globais e avaliar seus inicializadores.
         initializeGlobals(program.getExternalDeclarations());
 
         if (!functions.containsKey("main")) {
             runtimeError(program, "function 'main' was not defined.");
         }
 
+        // O interpretador sempre começa em main, como um executável C tradicional.
         Value result = callFunction("main", Collections.<Value>emptyList(), program.getLine());
         return result.isVoid() ? 0 : result.asInt();
     }
@@ -57,6 +61,7 @@ public class Interpreter {
     }
 
     private Value callFunction(String name, List<Value> args, int line) {
+        // printf é o único símbolo externo com comportamento real nesta entrega.
         if ("printf".equals(name)) {
             return callPrintf(args);
         }
@@ -74,6 +79,8 @@ public class Interpreter {
 
         memory.pushFrame();
         try {
+            // Parâmetros são declarados no frame novo. O Value é copiado em Memory,
+            // mantendo passagem por valor, como definido para C no roteiro da aula.
             for (int i = 0; i < params.size(); i++) {
                 ParameterNode param = params.get(i);
                 if (param.getName() != null) {
@@ -84,6 +91,8 @@ public class Interpreter {
             try {
                 executeBlock(function.getBody());
             } catch (ReturnSignal signal) {
+                // ReturnSignal interrompe a execução profunda do corpo e volta
+                // diretamente para a chamada de função atual.
                 if (function.getReturnType().isVoid()) {
                     return Value.ofVoid();
                 }
@@ -105,6 +114,8 @@ public class Interpreter {
             return Value.ofInt(0);
         }
 
+        // Implementação mínima para os exemplos do projeto. Não é uma libc:
+        // apenas percorre a string e consome argumentos para formatos básicos.
         String format = args.get(0).asString();
         StringBuilder output = new StringBuilder();
         int argIndex = 1;
@@ -145,6 +156,7 @@ public class Interpreter {
     }
 
     private void executeBlock(BlockNode block) {
+        // Cada bloco cria um escopo. O frame continua sendo o da função atual.
         memory.pushScope();
         try {
             for (ASTNode item : block.getItems()) {
@@ -183,6 +195,8 @@ public class Interpreter {
     }
 
     private void executeStatement(StatementNode statement) {
+        // Statements não deixam valor na pilha. Quando possuem expressão,
+        // o resultado é avaliado e descartado.
         if (statement instanceof BlockNode) {
             executeBlock((BlockNode) statement);
         } else if (statement instanceof ExpressionStatementNode) {
@@ -193,6 +207,8 @@ public class Interpreter {
         } else if (statement instanceof WhileNode) {
             executeWhile((WhileNode) statement);
         } else if (statement instanceof BreakNode) {
+            // break/continue/return sobem pela pilha de chamadas Java como sinais
+            // internos; isso evita propagar flags em todos os métodos de execução.
             throw new BreakSignal();
         } else if (statement instanceof ContinueNode) {
             throw new ContinueSignal();
@@ -224,11 +240,15 @@ public class Interpreter {
     }
 
     private Value evaluate(ExpressionNode node) {
+        // Convenção central do interpretador: visitar expressão empilha o resultado;
+        // evaluate remove esse resultado e o entrega ao chamador.
         visitExpression(node);
         return stack.popValue();
     }
 
     private void visitExpression(ExpressionNode node) {
+        // Despacho simples por classe da AST. Não criamos outro visitor porque
+        // a hierarquia de nós já é pequena e esta etapa deve seguir o laboratório.
         if (node instanceof IntegerLiteralNode) {
             stack.pushValue(Value.ofInt(parseInteger(((IntegerLiteralNode) node).getValue())));
         } else if (node instanceof FloatLiteralNode) {
@@ -279,6 +299,7 @@ public class Interpreter {
     }
 
     private void visitAssignment(AssignmentNode node) {
+        // O lado esquerdo precisa ser um lugar gravável, não apenas um valor.
         LValue target = lvalue(node.getLeft());
         Value right = evaluate(node.getRight());
         Value result;
@@ -315,6 +336,7 @@ public class Interpreter {
     }
 
     private void visitTernary(TernaryNode node) {
+        // Assim como em C, somente o ramo escolhido é avaliado.
         if (evaluate(node.getCondition()).isTrue()) {
             stack.pushValue(evaluate(node.getTrueExpression()).convertTo(node.getType()));
         } else {
@@ -323,6 +345,7 @@ public class Interpreter {
     }
 
     private void visitComma(CommaExpressionNode node) {
+        // O operador vírgula avalia tudo em ordem e produz o último valor.
         Value last = Value.ofVoid();
         for (ExpressionNode expression : node.getExpressions()) {
             last = evaluate(expression);
@@ -331,6 +354,7 @@ public class Interpreter {
     }
 
     private void visitLogicalAnd(LogicalAndNode node) {
+        // Curto-circuito: se a esquerda é falsa, a direita não é avaliada.
         visitExpression(node.getLeft());
         Value left = stack.popValue();
         if (!left.isTrue()) {
@@ -342,6 +366,7 @@ public class Interpreter {
     }
 
     private void visitLogicalOr(LogicalOrNode node) {
+        // Curto-circuito: se a esquerda é verdadeira, a direita não é avaliada.
         visitExpression(node.getLeft());
         Value left = stack.popValue();
         if (left.isTrue()) {
@@ -359,6 +384,7 @@ public class Interpreter {
         int delta = (node instanceof PrefixDecrementNode || node instanceof PostfixDecrementNode) ? -1 : 1;
         Value newValue = addDelta(oldValue, target.type(), delta);
         target.set(newValue);
+        // Pós-fixado produz o valor antigo; pré-fixado produz o valor novo.
         if (node instanceof PostfixIncrementNode || node instanceof PostfixDecrementNode) {
             stack.pushValue(oldValue);
         } else {
@@ -367,6 +393,7 @@ public class Interpreter {
     }
 
     private void visitBinary(BinaryOpNode node) {
+        // A ordem dos pops é importante: a direita é empilhada por último.
         visitExpression(node.getLeft());
         visitExpression(node.getRight());
         Value right = stack.popValue();
@@ -438,6 +465,8 @@ public class Interpreter {
     }
 
     private Value defaultValue(TypeInfo type) {
+        // Declarações sem inicializador recebem zero/default, suficiente para
+        // o subconjunto usado nos testes da Entrega 06.
         if (type.kind == CType.CHAR_TYPE) return Value.ofChar(0);
         if (type.kind == CType.INT_TYPE) return Value.ofInt(0);
         if (type.kind == CType.FLOAT_TYPE) return Value.ofFloat(0.0);
@@ -457,6 +486,7 @@ public class Interpreter {
     }
 
     private LValue lvalue(ExpressionNode node) {
+        // LValue representa "onde escrever": variável simples ou campo de struct.
         if (node instanceof VariableExpressionNode) {
             VariableExpressionNode var = (VariableExpressionNode) node;
             return new VariableLocation(var.getName(), var.getType());
@@ -535,6 +565,7 @@ public class Interpreter {
     }
 
     private interface LValue {
+        // Abstrai variáveis e campos para que atribuição, += e ++ usem o mesmo código.
         Value get();
         void set(Value value);
         TypeInfo type();

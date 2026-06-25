@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 // Memoria simples: area global e pilha de frames com escopos locais.
+// Ela substitui, de forma acadêmica, os activation records discutidos na Aula 06.
 public class Memory {
     private final Map<String, Value> globals = new LinkedHashMap<>();
     private final Deque<Frame> frames = new ArrayDeque<>();
@@ -15,6 +16,7 @@ public class Memory {
     }
 
     public void pushFrame() {
+        // Cada chamada de função recebe um frame novo para parâmetros e locais.
         frames.push(new Frame());
     }
 
@@ -23,6 +25,7 @@ public class Memory {
     }
 
     public void pushScope() {
+        // Blocos internos criam escopos dentro do frame atual.
         currentFrame().pushScope();
     }
 
@@ -31,6 +34,8 @@ public class Memory {
     }
 
     public void declare(String name, Value value) {
+        // Sem frame ativo estamos inicializando a área global.
+        // Com frame ativo estamos declarando parâmetro ou variável local.
         if (hasFrame()) {
             currentFrame().declare(name, value.copy());
         } else {
@@ -52,6 +57,7 @@ public class Memory {
     }
 
     private Ref find(String name) {
+        // Busca lexical simplificada: escopos locais do frame atual antes da área global.
         if (hasFrame()) {
             Ref local = currentFrame().find(name);
             if (local != null) return local;

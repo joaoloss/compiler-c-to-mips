@@ -824,8 +824,12 @@ public class SemanticChecker extends CParserBaseVisitor<ASTNode> {
             ExpressionNode leftCast = result;
             ExpressionNode rightCast = right;
             if (op.getType() == CParser.MOD) {
+                // A correção da gramática colocou % junto de * e /, mas a regra
+                // semântica não mudou: módulo só é válido para char/int.
                 resultType = moduloResult(op.getLine(), result.getType(), right.getType());
             } else {
+                // Para * e /, mantemos as conversões aritméticas usuais já usadas
+                // nos outros operadores numéricos.
                 resultType = arithmeticResult(op.getLine(), op.getText(), result.getType(), right.getType());
                 leftCast = implicitCastIfNeeded(resultType, result);
                 rightCast = implicitCastIfNeeded(resultType, right);

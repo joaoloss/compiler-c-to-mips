@@ -7,6 +7,7 @@ import typing.CType;
 import typing.TypeInfo;
 
 // Valor carregado pela pilha e pela memoria do interpretador.
+// A AST já chega tipada; esta classe guarda o tipo junto com o dado runtime.
 public class Value {
     private final TypeInfo type;
     private final Object data;
@@ -53,6 +54,7 @@ public class Value {
     }
 
     public boolean isTrue() {
+        // Condições seguem a regra simplificada de C: zero é falso, não-zero é verdadeiro.
         return asInt() != 0;
     }
 
@@ -92,6 +94,8 @@ public class Value {
     }
 
     public Value convertTo(TypeInfo target) {
+        // CastNode e ImplicitCastNode acabam passando por aqui. Assim, a regra de
+        // conversão fica centralizada no valor runtime.
         if (target == null || target.isUnknown() || target.sameType(type)) {
             return copy();
         }
@@ -117,6 +121,7 @@ public class Value {
     }
 
     public Value copy() {
+        // Passagem de parâmetro e atribuição usam cópia para manter semântica por valor.
         return copyAs(type);
     }
 

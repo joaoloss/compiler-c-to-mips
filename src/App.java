@@ -15,6 +15,8 @@ public class App {
             return;
         }
 
+        // Entrega 06: --run aciona o interpretador depois do front-end.
+        // --ast continua independente para permitir depurar a AST executada.
         boolean printAst = false;
         boolean runProgram = false;
         for (int i = 1; i < args.length; i++) {
@@ -42,6 +44,8 @@ public class App {
         SemanticChecker checker = new SemanticChecker();
         try {
             ASTNode ast = checker.visit(tree);
+            // Em modo de execução, o stdout deve pertencer ao programa do usuário.
+            // Por isso as tabelas semânticas continuam aparecendo apenas no modo antigo.
             if (!runProgram) {
                 checker.printTables();
             }

@@ -1,4 +1,0 @@
-line 6:17 mismatched input ''' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-line 6:21 extraneous input ''' expecting ';'
-line 9:23 mismatched input ''' expecting {IDENTIFIER, INTEGER_CONSTANT, FLOAT_CONSTANT, CHAR_CONSTANT, STRING_LITERAL, '(', '++', '--', '+', '-', '!'}
-Syntax errors found. Aborting.

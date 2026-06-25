@@ -1,5 +1,0 @@
-=== Scope 0 (global) ===
-Functions:
-  Entry 0 -- name: main, line: 7, return: int, params: []
-Structs:
-  Entry 0 -- name: Point, line: 1, fields: {x=int, y=int, z=float}

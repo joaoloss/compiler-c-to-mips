@@ -1,5 +1,0 @@
-line 11:16 no viable alternative at input 'printf("\\"errado'
-line 11:16 missing ';' at 'errado'
-line 11:22 mismatched input '\' expecting {'(', '.', '++', '--', '*', '+', '-', '/', '%', '<', '>', '<=', '>=', '==', '!=', '&&', '||', ';', ','}
-line 11:24 mismatched input '"' expecting {'(', '.', '++', '--', '*', '+', '-', '/', '%', '<', '>', '<=', '>=', '==', '!=', '&&', '||', ';', ','}
-Syntax errors found. Aborting.

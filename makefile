@@ -3,7 +3,7 @@ JAVAC=javac
 # Comando da JVM
 JAVA=java
 # Caminho para o arquivo JAR do ANTLR
-ANTLR_PATH=/Users/Arthur/Documents/UFES/26-1/Compiladores/Trabalho-Compiladores/tools/antlr-4.13.2-complete.jar
+ANTLR_PATH=/Users/joaoloss/Documents/UFES/compiler-c-to-mips/tools/antlr-4.13.2-complete.jar
 # Opção de configuração do CLASSPATH para o ambiente Java
 CLASS_PATH_OPTION=-cp bin:.:$(ANTLR_PATH)
 # Configuração do comando de compilação do ANTLR

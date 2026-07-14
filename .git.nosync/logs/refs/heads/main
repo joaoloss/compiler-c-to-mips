@@ -1,0 +1,19 @@
+0000000000000000000000000000000000000000 ff2377b2d4e60a4519257e951c3f40431e88066e Arthur MacBook <arthurtosi7@gmail.com> 1776968011 -0300	clone: from https://github.com/joaoloss/compiler-c-to-mips.git
+ff2377b2d4e60a4519257e951c3f40431e88066e 75c0831ec63070cc7b54d801e9e88e85238cac8f Arthur MacBook <arthurtosi7@gmail.com> 1776974261 -0300	commit: finish parser
+75c0831ec63070cc7b54d801e9e88e85238cac8f a65c6784bd085ab4bafcfd2779897de18b2877a4 Arthur MacBook <arthurtosi7@gmail.com> 1777473603 -0300	pull: Fast-forward
+a65c6784bd085ab4bafcfd2779897de18b2877a4 9d300cbcab40753d15b03d2a7537317f321fffd8 Arthur MacBook <arthurtosi7@gmail.com> 1778714046 -0300	pull --force: Fast-forward
+9d300cbcab40753d15b03d2a7537317f321fffd8 4cf9498436d33faff4503a40e48089f324eb9b13 Arthur MacBook <arthurtosi7@gmail.com> 1778717550 -0300	commit: Separacao de erros e App.java
+4cf9498436d33faff4503a40e48089f324eb9b13 9d300cbcab40753d15b03d2a7537317f321fffd8 Arthur MacBook <arthurtosi7@gmail.com> 1778717626 -0300	reset: moving to HEAD~1
+9d300cbcab40753d15b03d2a7537317f321fffd8 727cbf83de4db75279946d4ac964cc2ef65db773 Arthur MacBook <arthurtosi7@gmail.com> 1778717632 -0300	commit: Separacao de erros e App.java
+727cbf83de4db75279946d4ac964cc2ef65db773 56e5b169002dbf25b95b57ac78202f93b169c18c Arthur MacBook <arthurtosi7@gmail.com> 1778782933 -0300	pull: Fast-forward
+56e5b169002dbf25b95b57ac78202f93b169c18c 9f6a26d0dd9695856a6552c284e2810222d76f2a Arthur MacBook <arthurtosi7@gmail.com> 1779393451 -0300	commit: gg
+9f6a26d0dd9695856a6552c284e2810222d76f2a 7a3cf7d3fe70e7cefc3db1170eae3140aa4e607e Arthur MacBook <arthurtosi7@gmail.com> 1779823961 -0300	commit: Comentarios
+7a3cf7d3fe70e7cefc3db1170eae3140aa4e607e 26bcadb5d8e05fabf56a7c4404f1151bd1386cb8 Arthur MacBook <arthurtosi7@gmail.com> 1779992398 -0300	commit: Add C parser and visitor classes with token definitions
+26bcadb5d8e05fabf56a7c4404f1151bd1386cb8 34bbcc4fc1974bf90afc04f899a6392c672ce9d7 Arthur MacBook <arthurtosi7@gmail.com> 1779994957 -0300	commit: apresentacao
+34bbcc4fc1974bf90afc04f899a6392c672ce9d7 cc2319fdb7356bfadb6683fb34a177f77a383915 Arthur MacBook <arthurtosi7@gmail.com> 1781031596 -0300	pull: Fast-forward
+cc2319fdb7356bfadb6683fb34a177f77a383915 dc86f1a57ee6cb757976b2bfffcc91e86333862f Arthur MacBook <arthurtosi7@gmail.com> 1781034330 -0300	commit: dot file
+dc86f1a57ee6cb757976b2bfffcc91e86333862f a1ce0e6a40e7c1583cc8f50ec6cef8004b97ee78 Arthur MacBook <arthurtosi7@gmail.com> 1782241254 -0300	commit: entrega 05
+a1ce0e6a40e7c1583cc8f50ec6cef8004b97ee78 2e9458d385c07b22f49223d23e2b454de53c056c Arthur MacBook <arthurtosi7@gmail.com> 1782242859 -0300	commit: working on 6th delievery
+2e9458d385c07b22f49223d23e2b454de53c056c 37fd5f9e6d11ea1916243008e9a19fa24906821d Arthur MacBook <arthurtosi7@gmail.com> 1782412929 -0300	commit: inserting comments
+37fd5f9e6d11ea1916243008e9a19fa24906821d 9ace6e07e467ad7efa3e134136688bd7db4e4e98 Arthur MacBook <arthurtosi7@gmail.com> 1784041464 -0300	commit: entrega 07 em andamento
+9ace6e07e467ad7efa3e134136688bd7db4e4e98 d062a474107174daa887d15bd129d23db29ed718 Arthur MacBook <arthurtosi7@gmail.com> 1784044495 -0300	commit: documentacao entrega 07

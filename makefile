@@ -4,7 +4,6 @@ JAVAC=javac
 JAVA=java
 # Caminho para o arquivo JAR do ANTLR
 ANTLR_PATH=/Users/Arthur/Documents/UFES/26-1/Compiladores/Trabalho-Compiladores/tools/antlr-4.13.2-complete.jar
-MARS_JAR=ast-example-expressions-minilang-codegen-mips/Mars4_5.jar
 # Opção de configuração do CLASSPATH para o ambiente Java
 CLASS_PATH_OPTION=-cp bin:.:$(ANTLR_PATH)
 # Configuração do comando de compilação do ANTLR

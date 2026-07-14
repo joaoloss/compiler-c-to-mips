@@ -1,8 +1,8 @@
 # Compilador C to MIPS
 
-Este repositório contém um compilador acadêmico para um subconjunto da linguagem C. O projeto atualmente implementa as fases de análise léxica, análise sintática, análise semântica, construção de uma AST tipada e exportação dessa AST em formato DOT.
+Este repositório contém um compilador acadêmico para um subconjunto da linguagem C. O projeto atualmente implementa as fases de análise léxica, análise sintática, análise semântica, construção de uma AST tipada, interpretação dessa AST e geração de código MIPS.
 
-Apesar do nome do projeto mencionar MIPS, a geração de código MIPS ainda não é a etapa principal implementada aqui. A base construída até agora prepara o compilador para essa próxima fase: depois que um programa passa pelas verificações, existe uma representação interna limpa, tipada e visualizável.
+A geração MIPS é a etapa final do projeto. Ela reaproveita o front-end já construído e usa a AST tipada como representação intermediária para emitir assembly executável no MARS.
 
 ## Visão Geral
 
@@ -15,7 +15,7 @@ arquivo .c
   -> parse tree do ANTLR
   -> SemanticChecker
   -> AST tipada
-  -> DOT ou Interpreter
+  -> DOT, Interpreter ou MIPS
 ```
 
 Cada fase tem uma responsabilidade:
@@ -26,8 +26,9 @@ Cada fase tem uma responsabilidade:
 - `src/typing`: modela os tipos semânticos usados pelo checker e pelos nós da AST.
 - `src/ast`: define os nós da AST e o exportador para DOT.
 - `src/code`: implementa a Entrega 06 com interpretador, pilha de temporários e memória.
-- `src/App.java`: integra lexer, parser, checker, impressão opcional da AST e execução.
-- `makefile`: automatiza geração ANTLR, compilação Java, execução dos testes, DOT e interpretador.
+- `src/mips`: implementa a Entrega 07 com geração de código MIPS.
+- `src/App.java`: integra lexer, parser, checker, impressão opcional da AST, execução e geração MIPS.
+- `makefile`: automatiza geração ANTLR, compilação Java, execução dos testes, DOT, interpretador e MIPS.
 
 ## Estrutura Do Repositório
 
@@ -43,10 +44,12 @@ Cada fase tem uma responsabilidade:
 │   ├── ast/                 # nós da AST e AstDotPrinter
 │   ├── checker/             # SemanticChecker
 │   ├── code/                # interpretador da Entrega 06
+│   ├── mips/                # gerador MIPS da Entrega 07
 │   ├── parser/              # código gerado pelo ANTLR
 │   └── typing/              # CType e TypeInfo
 ├── in/
 │   ├── exec/                # testes do interpretador
+│   ├── mips/                # testes do gerador MIPS
 │   ├── valido/              # programas aceitos
 │   ├── lexico/              # casos de erro léxico
 │   ├── sintatico/           # casos de erro sintático
@@ -61,6 +64,7 @@ Cada fase tem uma responsabilidade:
 - Java JDK com `java` e `javac` no `PATH`.
 - `make`.
 - ANTLR 4.13.2 em `tools/antlr-4.13.2-complete.jar`.
+- MARS 4.5 em `ast-example-expressions-minilang-codegen-mips/Mars4_5.jar` para executar os testes MIPS.
 
 O caminho do ANTLR fica na variável `ANTLR_PATH` do `makefile`. Se o projeto for movido para outro computador, essa variável pode precisar ser ajustada.
 
@@ -111,6 +115,24 @@ Rodar os testes específicos do interpretador:
 make test-exec
 ```
 
+Gerar assembly MIPS para um arquivo:
+
+```bash
+make mips FILE=in/mips/002_aritmetica.c
+```
+
+Gerar e executar assembly MIPS no MARS:
+
+```bash
+make mips-run FILE=in/mips/002_aritmetica.c
+```
+
+Rodar os testes específicos do gerador MIPS:
+
+```bash
+make test-mips
+```
+
 Limpar artefatos gerados:
 
 ```bash
@@ -145,6 +167,18 @@ Também é possível combinar DOT e execução:
 
 ```bash
 java -cp bin:.:tools/antlr-4.13.2-complete.jar App in/valido/001.c --ast --run 2> ast.dot
+```
+
+Para gerar assembly MIPS:
+
+```bash
+java -cp bin:.:tools/antlr-4.13.2-complete.jar App in/valido/001.c --mips > program.asm
+```
+
+Também é possível combinar DOT e MIPS:
+
+```bash
+java -cp bin:.:tools/antlr-4.13.2-complete.jar App in/valido/001.c --ast --mips > program.asm 2> ast.dot
 ```
 
 ## Análise Léxica
@@ -896,6 +930,39 @@ Os testes próprios dessa etapa ficam em `in/exec` e podem ser executados com:
 make test-exec
 ```
 
+## Geração MIPS / Entrega 07
+
+A Entrega 07 adiciona um back-end MIPS para a AST tipada. A estrutura segue a Aula 07: o front-end constrói a representação intermediária, e o back-end percorre essa representação para emitir código-alvo.
+
+A implementação fica em `src/mips`:
+
+- `MipsCodeGenerator`: percorre a AST e coordena a geração.
+- `MipsEmitter`: acumula as seções `.data` e `.text`.
+- `MipsLayout`: calcula tamanhos de tipos e offsets de campos de `struct`.
+- `MipsFrame`: representa o frame de ativação de cada função.
+- `MipsStringTable`: registra strings e constantes de ponto flutuante.
+- `MipsLoopContext`: guarda labels de `break` e `continue`.
+
+O gerador usa labels para `if`, `while`, `break`, `continue`, ternário e curto-circuito de `&&`/`||`. Expressões usam a pilha real do MIPS (`$sp`) para temporários, como no exemplo MiniLang de referência. Funções usam uma convenção interna simples com prólogo, epílogo, `$fp`, `$ra`, parâmetros empilhados e retorno em `$v0` ou `$f0`.
+
+O alvo de execução é o MARS. O `printf` é tratado como built-in do compilador e convertido diretamente para syscalls:
+
+- `%d` e `%i`: imprime inteiro.
+- `%c`: imprime caractere.
+- `%s`: imprime string.
+- `%f`: imprime `float` ou `double`.
+- `%%`: imprime `%`.
+
+Exemplo de uso:
+
+```bash
+make mips FILE=in/mips/002_aritmetica.c
+make mips-run FILE=in/mips/002_aritmetica.c
+make test-mips
+```
+
+Os testes dessa etapa ficam em `in/mips`, e as saídas esperadas ficam em `out_expected/mips`.
+
 ## DOT
 
 `AstDotPrinter` percorre a AST e gera um grafo DOT:
@@ -973,16 +1040,16 @@ O projeto implementa um subconjunto de C. Algumas decisões foram simplificadas:
 
 - Não há pré-processador (`#include`, `#define`, etc.).
 - Não há arrays, ponteiros ou chamadas indiretas reais.
-- Não há geração de código MIPS nesta etapa.
+- A geração MIPS cobre o subconjunto aceito pelo front-end; não é uma ABI C completa.
 - `printf` e outras funções não declaradas são assumidas como retorno `int`.
-- Na execução, apenas `printf` tem comportamento built-in.
+- Na execução/interpretação e na geração MIPS, apenas `printf` tem comportamento built-in.
 - Literais inteiros sempre viram `int`, mesmo quando escritos em hexadecimal ou octal.
 - Literais float sempre viram `float`; não há sufixos nem distinção completa de `double` literal.
 - Conversões implícitas aritméticas aceitam narrowing.
 - Strings são permitidas apenas como argumentos de função.
-- O interpretador é acadêmico e não implementa heap real, ponteiros, arrays, `scanf` ou biblioteca padrão completa.
+- O interpretador e o gerador MIPS são acadêmicos e não implementam heap real, ponteiros, arrays, `scanf` ou biblioteca padrão completa.
 
-Essas simplificações são aceitáveis para o objetivo atual: construir um pipeline completo até uma AST tipada e visualizável.
+Essas simplificações são aceitáveis para o objetivo atual: construir um pipeline completo até AST tipada, interpretação e geração de código MIPS executável no MARS.
 
 ## Resumo Da Evolução Implementada
 
@@ -1001,5 +1068,6 @@ As principais mudanças feitas até esta etapa foram:
 11. Atualização do `makefile` para gerar DOT individual ou todos os DOTs dos exemplos válidos.
 12. Ajuste do `clean` para remover também `bin` e `out`, evitando problemas com artefatos antigos.
 13. Implementação da Entrega 06 com interpretador, pilha de temporários, memória e flag `--run`.
+14. Implementação da Entrega 07 com back-end MIPS, frames, layout de memória, labels, suporte a `printf` e flag `--mips`.
 
-O resultado é um compilador que já reconhece um subconjunto relevante de C, valida regras semânticas, produz uma representação intermediária útil e executa essa AST em um interpretador simples.
+O resultado é um compilador que reconhece um subconjunto relevante de C, valida regras semânticas, produz uma representação intermediária útil, executa essa AST em um interpretador simples e gera assembly MIPS executável no MARS.

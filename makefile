@@ -4,6 +4,7 @@ JAVAC=javac
 JAVA=java
 # Caminho para o arquivo JAR do ANTLR
 ANTLR_PATH=/Users/Arthur/Documents/UFES/26-1/Compiladores/Trabalho-Compiladores/tools/antlr-4.13.2-complete.jar
+MARS_JAR=ast-example-expressions-minilang-codegen-mips/Mars4_5.jar
 # Opção de configuração do CLASSPATH para o ambiente Java
 CLASS_PATH_OPTION=-cp bin:.:$(ANTLR_PATH)
 # Configuração do comando de compilação do ANTLR
@@ -29,8 +30,10 @@ DOT_OUT=$(or $(OUT),$(AST_OUT))
 DOT_DIR=out/dot/valido
 EXEC_OUT_DIR=out/exec
 EXEC_EXPECTED_DIR=out_expected/exec
+MIPS_OUT_DIR=out/mips
+MIPS_EXPECTED_DIR=out_expected/mips
 
-.PHONY: all antlr javac run runone dot exec test-exec clean
+.PHONY: all antlr javac run runone dot exec test-exec mips mips-run test-mips clean
 
 # Executa o ANTLR e o compilador Java
 all: antlr javac
@@ -43,6 +46,7 @@ javac:
 	$(JAVAC) -d bin $(CLASS_PATH_OPTION) $(GEN_PATH)/CLexer.java $(GEN_PATH)/CParser.java $(GEN_PATH)/CParserBaseVisitor.java $(GEN_PATH)/CParserVisitor.java
 	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/typing/*.java src/ast/*.java
 	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/code/*.java
+	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/mips/*.java
 	$(JAVAC) -d bin $(CLASS_PATH_OPTION) src/checker/*.java src/App.java
 run: clean all
 	rm -rf out
@@ -93,6 +97,61 @@ test-exec: all
 		EXPECTED_FILE="$(EXEC_EXPECTED_DIR)/$$BASENAME.out"; \
 		echo "Executing $$BASENAME"; \
 		$(JAVA) $(CLASS_PATH_OPTION) App "$$FILE" --run > "$$OUT_FILE" 2>&1; \
+		if [ -f "$$EXPECTED_FILE" ]; then \
+			if ! diff -u "$$EXPECTED_FILE" "$$OUT_FILE"; then \
+				STATUS=1; \
+			fi; \
+		else \
+			echo "Expected output missing: $$EXPECTED_FILE"; \
+			STATUS=1; \
+		fi; \
+	done; \
+	exit $$STATUS
+# Gera assembly MIPS para um arquivo de entrada.
+mips: all
+	@if [ -z "$(FILE)" ]; then \
+		echo "Uso: make mips FILE=in/valido/001.c"; \
+		exit 1; \
+	fi
+	@mkdir -p $(MIPS_OUT_DIR)
+	@if [ -n "$(OUT)" ]; then \
+		$(JAVA) $(CLASS_PATH_OPTION) App $(FILE) --mips > $(OUT); \
+		echo "MIPS gerado em $(OUT)"; \
+	else \
+		BASENAME=$$(basename "$(FILE)" .c); \
+		OUT_FILE="$(MIPS_OUT_DIR)/$$BASENAME.asm"; \
+		$(JAVA) $(CLASS_PATH_OPTION) App $(FILE) --mips > "$$OUT_FILE"; \
+		echo "MIPS gerado em $$OUT_FILE"; \
+	fi
+# Gera assembly MIPS e executa no MARS.
+mips-run: all
+	@if [ -z "$(FILE)" ]; then \
+		echo "Uso: make mips-run FILE=in/valido/001.c"; \
+		exit 1; \
+	fi
+	@mkdir -p $(MIPS_OUT_DIR)
+	@BASENAME=$$(basename "$(FILE)" .c); \
+	ASM_FILE="$(MIPS_OUT_DIR)/$$BASENAME.asm"; \
+	$(JAVA) $(CLASS_PATH_OPTION) App $(FILE) --mips > "$$ASM_FILE"; \
+	$(JAVA) -jar $(MARS_JAR) nc "$$ASM_FILE"
+# Executa os testes especificos da Entrega 07 no MARS.
+test-mips: all
+	@rm -rf $(MIPS_OUT_DIR)
+	@mkdir -p $(MIPS_OUT_DIR)
+	@STATUS=0; \
+	for FILE in in/mips/*.c; do \
+		[ -f "$$FILE" ] || continue; \
+		BASENAME=$$(basename "$$FILE" .c); \
+		ASM_FILE="$(MIPS_OUT_DIR)/$$BASENAME.asm"; \
+		OUT_FILE="$(MIPS_OUT_DIR)/$$BASENAME.out"; \
+		RAW_OUT_FILE="$(MIPS_OUT_DIR)/$$BASENAME.raw.out"; \
+		EXPECTED_FILE="$(MIPS_EXPECTED_DIR)/$$BASENAME.out"; \
+		echo "Compiling $$BASENAME"; \
+		$(JAVA) $(CLASS_PATH_OPTION) App "$$FILE" --mips > "$$ASM_FILE"; \
+		echo "Running $$BASENAME"; \
+		$(JAVA) -jar $(MARS_JAR) nc "$$ASM_FILE" > "$$RAW_OUT_FILE" 2>&1; \
+		sed '$${/^$$/d;}' "$$RAW_OUT_FILE" > "$$OUT_FILE"; \
+		rm -f "$$RAW_OUT_FILE"; \
 		if [ -f "$$EXPECTED_FILE" ]; then \
 			if ! diff -u "$$EXPECTED_FILE" "$$OUT_FILE"; then \
 				STATUS=1; \

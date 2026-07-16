@@ -6,8 +6,6 @@ Compilador acadêmico para um subconjunto de C: análise léxica e sintática ([
 arquivo .c → CLexer → CParser → SemanticChecker → AST tipada → DOT / Interpreter / MIPS
 ```
 
----
-
 ## Estrutura
 
 ```text
@@ -35,16 +33,12 @@ arquivo .c → CLexer → CParser → SemanticChecker → AST tipada → DOT / I
 
 `src/parser`, `bin` e `out` são gerados; `make clean` remove esses diretórios.
 
----
-
 ## Pré-requisitos
 
 - JDK (`java` / `javac`) e `make`
 - ANTLR 4.13.2 em `tools/antlr-4.13.2-complete.jar`
 - MARS 4.5 em `Mars4_5.jar` (raiz do repositório)
 - Ajuste `ANTLR_PATH` no `makefile`.
-
----
 
 ## Comandos
 
@@ -75,8 +69,6 @@ java -cp bin:.:tools/antlr-4.13.2-complete.jar App in/valido/001.c --mips > prog
 
 Por padrão o `App` imprime as tabelas semânticas. Com `--run` ou `--mips`, o stdout fica reservado à saída do programa ou ao assembly. A AST em DOT vai para o `stderr`. `--run` e `--mips` não podem ser usados juntos.
 
----
-
 ## Linguagem aceita
 
 ### Léxico (`CLexer.g`)
@@ -105,8 +97,6 @@ Funções não declaradas (ex.: `printf`) são aceitas de forma simplificada, as
 
 Árvore própria tipada, sem os nós intermediários da parse tree do ANTLR. Exportável em DOT via `AstDotPrinter` (`--ast` / `make dot`).
 
----
-
 ## Interpretador (`src/code`)
 
 Percorre a AST e executa `main`: `Interpreter`, `DataStack` (temporários), `Memory` (global + frames) e `Value`. Parâmetros por valor; `return`/`break`/`continue` via controle interno. `printf` é built-in (`%d`, `%f`, `%c`, `%s`); sem `scanf` nem biblioteca C.
@@ -114,8 +104,6 @@ Percorre a AST e executa `main`: `Interpreter`, `DataStack` (temporários), `Mem
 ```bash
 make test-exec
 ```
-
----
 
 ## Geração MIPS (`src/mips`)
 
